@@ -1,0 +1,62 @@
+{
+  "configuration": {
+    "name": "baseline_128",
+    "size": 128,
+    "filter": "none",
+    "contrast": "none",
+    "normalize": false
+  },
+  "selection": "Same three TRAIN examples as the colour preview",
+  "colour_metadata_sha256": "cf228769bbaa63258ad34d997eb2cab09e2530546ec49120ce689fe6b24441f4",
+  "config_sha256": "aa526bc16e01545bc7dc298c3ee0468b38ed1a7e982bdc1b2fe9ef8a0abf7f36",
+  "split_manifest_sha256": "0ebbf2e4071b24fd3a8300eb98d1acd5fe23494f4e65b17eae629e83f9b6ed33",
+  "dictionary": "D:\\Fall2026\\Vision\\Project\\features\\lbp_dictionary_baseline_128.json",
+  "feature_count": 170,
+  "examples": [
+    {
+      "image_id": "Abyssinian_101",
+      "label": 0,
+      "breed": "Abyssinian",
+      "species": "cat",
+      "source_sha256": "7bc6ed80b30a7e046ac27409e72b652b2475155840624ae418fcbe686cfb9b26",
+      "map_shape": [
+        126,
+        126
+      ]
+    },
+    {
+      "image_id": "english_cocker_spaniel_101",
+      "label": 12,
+      "breed": "english_cocker_spaniel",
+      "species": "dog",
+      "source_sha256": "6be8938229a007e5d6e4ab1790fed9d990f0f854b40f5e8962c325f086f15ea3",
+      "map_shape": [
+        126,
+        126
+      ]
+    },
+    {
+      "image_id": "yorkshire_terrier_100",
+      "label": 36,
+      "breed": "yorkshire_terrier",
+      "species": "dog",
+      "source_sha256": "d22b05ef40adbd68428e726bec17c299b35abe981d84d7b8c93bb7990a5ca783",
+      "map_shape": [
+        126,
+        126
+      ]
+    }
+  ],
+  "display": "Discrete label colours; shared global histogram axes; spatial fractions on 0-1 scale",
+  "scope": "Three TRAIN examples; full split feature caching comes later",
+  "source_sha256": {
+    "grayscale.py": "a7e3aa89ad23f70cce88e8c8e0d581b0e62ac72c8ba09a1421a2d4107d5dbc9e",
+    "lbp_features.py": "f4248def41a9354a89e535aaa5e3c6f2c2c6e9cf1a8db831fc42748771094ba8",
+    "lbp_dictionary.py": "94361e1fe21b7440a349f7a89f23bff2b8c8e77151a81417923fb88998b79405",
+    "preview_lbp.py": "84f065d407573b5eda435fa5b9fe80d1da2898056200648ddbd974686e47cfcd",
+    "preprocessing.py": "f1950ca72f6a6e517ed3cad6c1f702e1f8889d0f5fffca43938070ac993016a1",
+    "filters.py": "b06a88e0eff8cfd91a47df060197e8c34782d8452bc24c7c2286a1e808736d1b",
+    "contrast.py": "e01d80c8ad1163bb74b8c3afc8f5fbaf8690353b0f3ef6aa81ec1de2e3fd0133",
+    "resizing.py": "f012db8e9474e4960bfb9358c8f7a6cb84f07c104384b26ab3ce58e40aff4cb2"
+  }
+}

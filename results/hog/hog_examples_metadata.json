@@ -1,0 +1,95 @@
+{
+  "configuration": {
+    "name": "baseline_128",
+    "size": 128,
+    "filter": "none",
+    "contrast": "none",
+    "normalize": false
+  },
+  "selection": "Same three frozen TRAIN examples as colour, LBP and GLCM previews",
+  "colour_metadata_sha256": "cf228769bbaa63258ad34d997eb2cab09e2530546ec49120ce689fe6b24441f4",
+  "config_sha256": "aa526bc16e01545bc7dc298c3ee0468b38ed1a7e982bdc1b2fe9ef8a0abf7f36",
+  "split_manifest_sha256": "0ebbf2e4071b24fd3a8300eb98d1acd5fe23494f4e65b17eae629e83f9b6ed33",
+  "dictionaries": {
+    "hog": {
+      "path": "D:\\Fall2026\\Vision\\Project\\features\\hog_dictionary_baseline_128.json",
+      "sha256": "bc1ab98e30eb7260bef330261ffd867fc50401ec32816f6246d241a3d899b7b8",
+      "feature_count": 8100
+    },
+    "pooled_hog": {
+      "path": "D:\\Fall2026\\Vision\\Project\\features\\pooled_hog_dictionary_baseline_128.json",
+      "sha256": "698791b7743c953779a815422e3dfcb830da70697dc0d323bce73c193f5da699",
+      "feature_count": 576
+    }
+  },
+  "examples": [
+    {
+      "image_id": "Abyssinian_101",
+      "label": 0,
+      "breed": "Abyssinian",
+      "species": "cat",
+      "source_sha256": "7bc6ed80b30a7e046ac27409e72b652b2475155840624ae418fcbe686cfb9b26",
+      "full_dimension": 8100,
+      "pooled_dimension": 576,
+      "block_grid_shape": [
+        15,
+        15,
+        36
+      ]
+    },
+    {
+      "image_id": "english_cocker_spaniel_101",
+      "label": 12,
+      "breed": "english_cocker_spaniel",
+      "species": "dog",
+      "source_sha256": "6be8938229a007e5d6e4ab1790fed9d990f0f854b40f5e8962c325f086f15ea3",
+      "full_dimension": 8100,
+      "pooled_dimension": 576,
+      "block_grid_shape": [
+        15,
+        15,
+        36
+      ]
+    },
+    {
+      "image_id": "yorkshire_terrier_100",
+      "label": 36,
+      "breed": "yorkshire_terrier",
+      "species": "dog",
+      "source_sha256": "d22b05ef40adbd68428e726bec17c299b35abe981d84d7b8c93bb7990a5ca783",
+      "full_dimension": 8100,
+      "pooled_dimension": 576,
+      "block_grid_shape": [
+        15,
+        15,
+        36
+      ]
+    }
+  ],
+  "display": {
+    "gradient_magnitude": "Shared linear scale across all images",
+    "overlay": "Average each cell's normalized votes across overlapping blocks; shared glyph-length scale",
+    "overlay_maximum": 0.5135624888664017,
+    "pooled_heatmap": "16 regions by 9 bins; average the four local-cell coordinates for display only; shared linear scale",
+    "csv": "Full descriptors without display averaging"
+  },
+  "source_sha256": {
+    "grayscale.py": "a7e3aa89ad23f70cce88e8c8e0d581b0e62ac72c8ba09a1421a2d4107d5dbc9e",
+    "hog_cells.py": "0e64e6f09760e0f376b2da604e7529e8f993b63a5144bd4481b7a2ac61de3d57",
+    "hog_features.py": "042e3727bbf702e331a6540c2f98d60004edc9fb2a94cb0cf9b86816a375d9cc",
+    "hog_dictionary.py": "6b51221eca453b3380117bfc61dbd051b55376766422e2b4a4f1f5cb40917b6a",
+    "preview_hog.py": "ffec35ca1fe47656c148841ea9cbb8314c949e06b1d492a6d462e057afea2ba1",
+    "data_io.py": "27ec189bdce67a10a2af47651ee8eb9ca8cd52285c5a41efd0a6b97a8b67d0aa",
+    "audit_dataset.py": "5d49435ecaba3e98acad0adb588779a321d5deed206a98af99fa5f8d606272d4",
+    "preprocessing.py": "f1950ca72f6a6e517ed3cad6c1f702e1f8889d0f5fffca43938070ac993016a1",
+    "filters.py": "b06a88e0eff8cfd91a47df060197e8c34782d8452bc24c7c2286a1e808736d1b",
+    "contrast.py": "e01d80c8ad1163bb74b8c3afc8f5fbaf8690353b0f3ef6aa81ec1de2e3fd0133",
+    "resizing.py": "f012db8e9474e4960bfb9358c8f7a6cb84f07c104384b26ab3ce58e40aff4cb2"
+  },
+  "output_sha256": {
+    "hog_examples.png": "ed09dbb535aaeacb820ec8b4ad4e69a3a8cb89ea0aaa018cceabb6972b25e6ad",
+    "hog_examples.csv": "99b90cd8504446dddce0ce441c7c9e9e1186954245cc72c96d5cf932d20edb58",
+    "pooled_hog_examples.csv": "b5060559cdb9b9091048f6782aa37e9e29c60749f4e5ee8e6530ded874d27887"
+  },
+  "scope": "Three TRAIN examples; no VAL selection, classifier evaluation or full-split feature cache"
+}

@@ -1,0 +1,7 @@
+numpy
+scipy
+Pillow
+matplotlib
+scikit-learn
+opencv-python
+pytest

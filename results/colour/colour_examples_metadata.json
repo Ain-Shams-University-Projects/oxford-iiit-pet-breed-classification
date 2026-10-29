@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "name": "baseline_128",
+    "size": 128,
+    "filter": "none",
+    "contrast": "none",
+    "normalize": false
+  },
+  "selection": "First frozen TRAIN record for each predeclared label: 0,12,36",
+  "examples": [
+    {
+      "image_id": "Abyssinian_101",
+      "label": 0,
+      "breed": "Abyssinian",
+      "species": "cat",
+      "source_sha256": "7bc6ed80b30a7e046ac27409e72b652b2475155840624ae418fcbe686cfb9b26"
+    },
+    {
+      "image_id": "english_cocker_spaniel_101",
+      "label": 12,
+      "breed": "english_cocker_spaniel",
+      "species": "dog",
+      "source_sha256": "6be8938229a007e5d6e4ab1790fed9d990f0f854b40f5e8962c325f086f15ea3"
+    },
+    {
+      "image_id": "yorkshire_terrier_100",
+      "label": 36,
+      "breed": "yorkshire_terrier",
+      "species": "dog",
+      "source_sha256": "d22b05ef40adbd68428e726bec17c299b35abe981d84d7b8c93bb7990a5ca783"
+    }
+  ],
+  "feature_count": 90,
+  "dictionary": "D:\\Fall2026\\Vision\\Project\\features\\colour_dictionary_baseline_128.json",
+  "config_sha256": "aa526bc16e01545bc7dc298c3ee0468b38ed1a7e982bdc1b2fe9ef8a0abf7f36",
+  "split_manifest_sha256": "0ebbf2e4071b24fd3a8300eb98d1acd5fe23494f4e65b17eae629e83f9b6ed33",
+  "source_sha256": {
+    "colour_features.py": "df854cdcdfd71c82db532d1cfc87e45127ca27d4fc59a9be10f2dc22578e3551",
+    "colour_dictionary.py": "bc6495e8508f16dc39125eb52903272880271f1219f0a8fc7c22e61914ad9908",
+    "preview_colour.py": "c48652af9894607f289c3951fb3e2894e82db63de170207fe130c106f85bd272",
+    "preprocessing.py": "f1950ca72f6a6e517ed3cad6c1f702e1f8889d0f5fffca43938070ac993016a1",
+    "filters.py": "b06a88e0eff8cfd91a47df060197e8c34782d8452bc24c7c2286a1e808736d1b",
+    "contrast.py": "e01d80c8ad1163bb74b8c3afc8f5fbaf8690353b0f3ef6aa81ec1de2e3fd0133",
+    "resizing.py": "f012db8e9474e4960bfb9358c8f7a6cb84f07c104384b26ab3ce58e40aff4cb2"
+  },
+  "scope": "Three TRAIN examples; full split feature caches are a later step"
+}

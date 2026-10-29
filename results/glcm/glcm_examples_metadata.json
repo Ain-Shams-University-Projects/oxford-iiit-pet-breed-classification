@@ -1,0 +1,92 @@
+{
+  "configuration": {
+    "name": "baseline_128",
+    "size": 128,
+    "filter": "none",
+    "contrast": "none",
+    "normalize": false
+  },
+  "selection": "Same three TRAIN examples as colour and LBP previews",
+  "colour_metadata_sha256": "cf228769bbaa63258ad34d997eb2cab09e2530546ec49120ce689fe6b24441f4",
+  "config_sha256": "aa526bc16e01545bc7dc298c3ee0468b38ed1a7e982bdc1b2fe9ef8a0abf7f36",
+  "split_manifest_sha256": "0ebbf2e4071b24fd3a8300eb98d1acd5fe23494f4e65b17eae629e83f9b6ed33",
+  "dictionary": "D:\\Fall2026\\Vision\\Project\\features\\glcm_dictionary_baseline_128.json",
+  "feature_count": 40,
+  "offsets_row_col": [
+    [
+      0,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      -1,
+      -1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      -2,
+      2
+    ],
+    [
+      -2,
+      0
+    ],
+    [
+      -2,
+      -2
+    ]
+  ],
+  "statistic_order": [
+    "contrast",
+    "homogeneity",
+    "energy",
+    "correlation",
+    "entropy"
+  ],
+  "examples": [
+    {
+      "image_id": "Abyssinian_101",
+      "label": 0,
+      "breed": "Abyssinian",
+      "species": "cat",
+      "source_sha256": "7bc6ed80b30a7e046ac27409e72b652b2475155840624ae418fcbe686cfb9b26"
+    },
+    {
+      "image_id": "english_cocker_spaniel_101",
+      "label": 12,
+      "breed": "english_cocker_spaniel",
+      "species": "dog",
+      "source_sha256": "6be8938229a007e5d6e4ab1790fed9d990f0f854b40f5e8962c325f086f15ea3"
+    },
+    {
+      "image_id": "yorkshire_terrier_100",
+      "label": 36,
+      "breed": "yorkshire_terrier",
+      "species": "dog",
+      "source_sha256": "d22b05ef40adbd68428e726bec17c299b35abe981d84d7b8c93bb7990a5ca783"
+    }
+  ],
+  "display": "Matrices share one probability scale; only offset (0,1) shown. Statistics show all eight offsets on separate metric axes.",
+  "scope": "Three TRAIN examples; no VAL selection or full-split cache",
+  "source_sha256": {
+    "grayscale.py": "a7e3aa89ad23f70cce88e8c8e0d581b0e62ac72c8ba09a1421a2d4107d5dbc9e",
+    "glcm_features.py": "851a1810412e87acb15f41f03efa5f67f59f78849de28404b27bc81a34db10b2",
+    "glcm_dictionary.py": "5fc7b78c3dd294789dfd5b4a1b18c87e4c109fc4b9e1bb767369dd4bffecadc0",
+    "preview_glcm.py": "aa8ddde35b8d6807ca1d09c385e800f473c017edefd364ff4aaeb31b2a240cff",
+    "data_io.py": "27ec189bdce67a10a2af47651ee8eb9ca8cd52285c5a41efd0a6b97a8b67d0aa",
+    "preprocessing.py": "f1950ca72f6a6e517ed3cad6c1f702e1f8889d0f5fffca43938070ac993016a1",
+    "filters.py": "b06a88e0eff8cfd91a47df060197e8c34782d8452bc24c7c2286a1e808736d1b",
+    "contrast.py": "e01d80c8ad1163bb74b8c3afc8f5fbaf8690353b0f3ef6aa81ec1de2e3fd0133",
+    "resizing.py": "f012db8e9474e4960bfb9358c8f7a6cb84f07c104384b26ab3ce58e40aff4cb2"
+  }
+}

@@ -1,0 +1,5375 @@
+{
+  "schema_version": 1,
+  "feature_set": "texture",
+  "feature_count": 210,
+  "status": "Provisional baseline; no VAL selection yet",
+  "feature_order": "LBP followed by GLCM",
+  "component_column_ranges": {
+    "lbp": [
+      0,
+      170
+    ],
+    "glcm": [
+      170,
+      210
+    ]
+  },
+  "range_convention": "Zero-based, half-open [start, stop)",
+  "vector_normalization": "No additional normalization; retain component values",
+  "preprocessing_definitions": {
+    "baseline_128": {
+      "settings": {
+        "name": "baseline_128",
+        "size": 128,
+        "filter": "none",
+        "contrast": "none",
+        "normalize": false
+      },
+      "order": [
+        "resize",
+        "filter",
+        "contrast",
+        "normalization"
+      ],
+      "resize": "Square; area if neither dimension grows, otherwise bilinear",
+      "filter_kernel_size": 3,
+      "gaussian_sigma": 1.0,
+      "filter_padding": "numpy reflect",
+      "intensity_channel": "HSV V",
+      "normalization": "clip(127.5+42.5*z,0,255); population std; std<=1e-8 unchanged"
+    }
+  },
+  "components": {
+    "lbp": {
+      "schema_version": 1,
+      "feature_set": "lbp",
+      "feature_count": 170,
+      "status": "Provisional baseline; no VAL selection yet",
+      "lbp_settings": {
+        "neighbours": 8,
+        "radius": 1.0,
+        "sampling": "Circular; bilinear interpolation",
+        "bit_order": [
+          "E",
+          "NE",
+          "N",
+          "NW",
+          "W",
+          "SW",
+          "S",
+          "SE"
+        ],
+        "comparison": "neighbour >= centre - 1e-10",
+        "grayscale": "0.299*R + 0.587*G + 0.114*B; float64 on 0-255 scale",
+        "mapping": "riu2: number of one bits if transitions<=2; otherwise 9",
+        "border": "Discard one outer pixel; no LBP padding",
+        "map_shape": [
+          126,
+          126
+        ],
+        "map_origin_in_input_image": [
+          1,
+          1
+        ],
+        "grid": [
+          4,
+          4
+        ],
+        "grid_edges": "floor(i*map_dimension/4), including both endpoints",
+        "region_bounds_order": [
+          "row_start",
+          "row_stop",
+          "col_start",
+          "col_stop"
+        ],
+        "bounds_convention": "Half-open coordinates in the valid LBP map",
+        "feature_order": "Global histogram, then grid cells in row-major order",
+        "normalization": "Each of 17 histograms sums to one; full vector sums to 17"
+      }
+    },
+    "glcm": {
+      "schema_version": 1,
+      "feature_set": "glcm",
+      "feature_count": 40,
+      "status": "Provisional baseline; no VAL selection yet",
+      "glcm_settings": {
+        "levels": 16,
+        "grayscale": "0.299*R + 0.587*G + 0.114*B",
+        "quantization": "gray8=floor(gray+0.5); q=floor(gray8*levels/256)",
+        "offsets_row_col": [
+          [
+            0,
+            1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            -2,
+            2
+          ],
+          [
+            -2,
+            0
+          ],
+          [
+            -2,
+            -2
+          ]
+        ],
+        "coordinate_system": "Rows increase downward; columns rightward",
+        "distance": "Grid steps 1 and 2; diagonal Euclidean distances are sqrt(2) and 2*sqrt(2)",
+        "border": "Exclude out-of-image pairs; no padding",
+        "symmetry": "C + C.T, including doubled diagonal counts",
+        "normalization": "Divide each symmetric matrix by its total",
+        "correlation_epsilon": 1e-12,
+        "correlation_zero_std_policy": 1.0,
+        "feature_order": "Offset-major, then statistic order",
+        "statistic_order": [
+          "contrast",
+          "homogeneity",
+          "energy",
+          "correlation",
+          "entropy"
+        ],
+        "offset_aggregation": "None; retain all eight offsets",
+        "vector_normalization": "None"
+      }
+    }
+  },
+  "columns": [
+    {
+      "index": 0,
+      "name": "lbp.global.bin_00",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "global",
+      "grid_row": null,
+      "grid_col": null,
+      "region_bounds": [
+        0,
+        126,
+        0,
+        126
+      ],
+      "lbp_label": 0,
+      "pattern": "Uniform pattern with 0 one bits",
+      "computation": "Count of label 0 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 0
+    },
+    {
+      "index": 1,
+      "name": "lbp.global.bin_01",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "global",
+      "grid_row": null,
+      "grid_col": null,
+      "region_bounds": [
+        0,
+        126,
+        0,
+        126
+      ],
+      "lbp_label": 1,
+      "pattern": "Uniform pattern with 1 one bits",
+      "computation": "Count of label 1 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 1
+    },
+    {
+      "index": 2,
+      "name": "lbp.global.bin_02",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "global",
+      "grid_row": null,
+      "grid_col": null,
+      "region_bounds": [
+        0,
+        126,
+        0,
+        126
+      ],
+      "lbp_label": 2,
+      "pattern": "Uniform pattern with 2 one bits",
+      "computation": "Count of label 2 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 2
+    },
+    {
+      "index": 3,
+      "name": "lbp.global.bin_03",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "global",
+      "grid_row": null,
+      "grid_col": null,
+      "region_bounds": [
+        0,
+        126,
+        0,
+        126
+      ],
+      "lbp_label": 3,
+      "pattern": "Uniform pattern with 3 one bits",
+      "computation": "Count of label 3 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 3
+    },
+    {
+      "index": 4,
+      "name": "lbp.global.bin_04",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "global",
+      "grid_row": null,
+      "grid_col": null,
+      "region_bounds": [
+        0,
+        126,
+        0,
+        126
+      ],
+      "lbp_label": 4,
+      "pattern": "Uniform pattern with 4 one bits",
+      "computation": "Count of label 4 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 4
+    },
+    {
+      "index": 5,
+      "name": "lbp.global.bin_05",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "global",
+      "grid_row": null,
+      "grid_col": null,
+      "region_bounds": [
+        0,
+        126,
+        0,
+        126
+      ],
+      "lbp_label": 5,
+      "pattern": "Uniform pattern with 5 one bits",
+      "computation": "Count of label 5 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 5
+    },
+    {
+      "index": 6,
+      "name": "lbp.global.bin_06",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "global",
+      "grid_row": null,
+      "grid_col": null,
+      "region_bounds": [
+        0,
+        126,
+        0,
+        126
+      ],
+      "lbp_label": 6,
+      "pattern": "Uniform pattern with 6 one bits",
+      "computation": "Count of label 6 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 6
+    },
+    {
+      "index": 7,
+      "name": "lbp.global.bin_07",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "global",
+      "grid_row": null,
+      "grid_col": null,
+      "region_bounds": [
+        0,
+        126,
+        0,
+        126
+      ],
+      "lbp_label": 7,
+      "pattern": "Uniform pattern with 7 one bits",
+      "computation": "Count of label 7 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 7
+    },
+    {
+      "index": 8,
+      "name": "lbp.global.bin_08",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "global",
+      "grid_row": null,
+      "grid_col": null,
+      "region_bounds": [
+        0,
+        126,
+        0,
+        126
+      ],
+      "lbp_label": 8,
+      "pattern": "Uniform pattern with 8 one bits",
+      "computation": "Count of label 8 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 8
+    },
+    {
+      "index": 9,
+      "name": "lbp.global.bin_09",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "global",
+      "grid_row": null,
+      "grid_col": null,
+      "region_bounds": [
+        0,
+        126,
+        0,
+        126
+      ],
+      "lbp_label": 9,
+      "pattern": "Nonuniform pattern: more than two circular transitions",
+      "computation": "Count of label 9 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 9
+    },
+    {
+      "index": 10,
+      "name": "lbp.grid.r0.c0.bin_00",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 0,
+      "region_bounds": [
+        0,
+        31,
+        0,
+        31
+      ],
+      "lbp_label": 0,
+      "pattern": "Uniform pattern with 0 one bits",
+      "computation": "Count of label 0 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 10
+    },
+    {
+      "index": 11,
+      "name": "lbp.grid.r0.c0.bin_01",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 0,
+      "region_bounds": [
+        0,
+        31,
+        0,
+        31
+      ],
+      "lbp_label": 1,
+      "pattern": "Uniform pattern with 1 one bits",
+      "computation": "Count of label 1 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 11
+    },
+    {
+      "index": 12,
+      "name": "lbp.grid.r0.c0.bin_02",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 0,
+      "region_bounds": [
+        0,
+        31,
+        0,
+        31
+      ],
+      "lbp_label": 2,
+      "pattern": "Uniform pattern with 2 one bits",
+      "computation": "Count of label 2 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 12
+    },
+    {
+      "index": 13,
+      "name": "lbp.grid.r0.c0.bin_03",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 0,
+      "region_bounds": [
+        0,
+        31,
+        0,
+        31
+      ],
+      "lbp_label": 3,
+      "pattern": "Uniform pattern with 3 one bits",
+      "computation": "Count of label 3 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 13
+    },
+    {
+      "index": 14,
+      "name": "lbp.grid.r0.c0.bin_04",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 0,
+      "region_bounds": [
+        0,
+        31,
+        0,
+        31
+      ],
+      "lbp_label": 4,
+      "pattern": "Uniform pattern with 4 one bits",
+      "computation": "Count of label 4 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 14
+    },
+    {
+      "index": 15,
+      "name": "lbp.grid.r0.c0.bin_05",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 0,
+      "region_bounds": [
+        0,
+        31,
+        0,
+        31
+      ],
+      "lbp_label": 5,
+      "pattern": "Uniform pattern with 5 one bits",
+      "computation": "Count of label 5 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 15
+    },
+    {
+      "index": 16,
+      "name": "lbp.grid.r0.c0.bin_06",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 0,
+      "region_bounds": [
+        0,
+        31,
+        0,
+        31
+      ],
+      "lbp_label": 6,
+      "pattern": "Uniform pattern with 6 one bits",
+      "computation": "Count of label 6 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 16
+    },
+    {
+      "index": 17,
+      "name": "lbp.grid.r0.c0.bin_07",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 0,
+      "region_bounds": [
+        0,
+        31,
+        0,
+        31
+      ],
+      "lbp_label": 7,
+      "pattern": "Uniform pattern with 7 one bits",
+      "computation": "Count of label 7 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 17
+    },
+    {
+      "index": 18,
+      "name": "lbp.grid.r0.c0.bin_08",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 0,
+      "region_bounds": [
+        0,
+        31,
+        0,
+        31
+      ],
+      "lbp_label": 8,
+      "pattern": "Uniform pattern with 8 one bits",
+      "computation": "Count of label 8 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 18
+    },
+    {
+      "index": 19,
+      "name": "lbp.grid.r0.c0.bin_09",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 0,
+      "region_bounds": [
+        0,
+        31,
+        0,
+        31
+      ],
+      "lbp_label": 9,
+      "pattern": "Nonuniform pattern: more than two circular transitions",
+      "computation": "Count of label 9 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 19
+    },
+    {
+      "index": 20,
+      "name": "lbp.grid.r0.c1.bin_00",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 1,
+      "region_bounds": [
+        0,
+        31,
+        31,
+        63
+      ],
+      "lbp_label": 0,
+      "pattern": "Uniform pattern with 0 one bits",
+      "computation": "Count of label 0 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 20
+    },
+    {
+      "index": 21,
+      "name": "lbp.grid.r0.c1.bin_01",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 1,
+      "region_bounds": [
+        0,
+        31,
+        31,
+        63
+      ],
+      "lbp_label": 1,
+      "pattern": "Uniform pattern with 1 one bits",
+      "computation": "Count of label 1 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 21
+    },
+    {
+      "index": 22,
+      "name": "lbp.grid.r0.c1.bin_02",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 1,
+      "region_bounds": [
+        0,
+        31,
+        31,
+        63
+      ],
+      "lbp_label": 2,
+      "pattern": "Uniform pattern with 2 one bits",
+      "computation": "Count of label 2 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 22
+    },
+    {
+      "index": 23,
+      "name": "lbp.grid.r0.c1.bin_03",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 1,
+      "region_bounds": [
+        0,
+        31,
+        31,
+        63
+      ],
+      "lbp_label": 3,
+      "pattern": "Uniform pattern with 3 one bits",
+      "computation": "Count of label 3 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 23
+    },
+    {
+      "index": 24,
+      "name": "lbp.grid.r0.c1.bin_04",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 1,
+      "region_bounds": [
+        0,
+        31,
+        31,
+        63
+      ],
+      "lbp_label": 4,
+      "pattern": "Uniform pattern with 4 one bits",
+      "computation": "Count of label 4 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 24
+    },
+    {
+      "index": 25,
+      "name": "lbp.grid.r0.c1.bin_05",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 1,
+      "region_bounds": [
+        0,
+        31,
+        31,
+        63
+      ],
+      "lbp_label": 5,
+      "pattern": "Uniform pattern with 5 one bits",
+      "computation": "Count of label 5 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 25
+    },
+    {
+      "index": 26,
+      "name": "lbp.grid.r0.c1.bin_06",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 1,
+      "region_bounds": [
+        0,
+        31,
+        31,
+        63
+      ],
+      "lbp_label": 6,
+      "pattern": "Uniform pattern with 6 one bits",
+      "computation": "Count of label 6 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 26
+    },
+    {
+      "index": 27,
+      "name": "lbp.grid.r0.c1.bin_07",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 1,
+      "region_bounds": [
+        0,
+        31,
+        31,
+        63
+      ],
+      "lbp_label": 7,
+      "pattern": "Uniform pattern with 7 one bits",
+      "computation": "Count of label 7 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 27
+    },
+    {
+      "index": 28,
+      "name": "lbp.grid.r0.c1.bin_08",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 1,
+      "region_bounds": [
+        0,
+        31,
+        31,
+        63
+      ],
+      "lbp_label": 8,
+      "pattern": "Uniform pattern with 8 one bits",
+      "computation": "Count of label 8 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 28
+    },
+    {
+      "index": 29,
+      "name": "lbp.grid.r0.c1.bin_09",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 1,
+      "region_bounds": [
+        0,
+        31,
+        31,
+        63
+      ],
+      "lbp_label": 9,
+      "pattern": "Nonuniform pattern: more than two circular transitions",
+      "computation": "Count of label 9 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 29
+    },
+    {
+      "index": 30,
+      "name": "lbp.grid.r0.c2.bin_00",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 2,
+      "region_bounds": [
+        0,
+        31,
+        63,
+        94
+      ],
+      "lbp_label": 0,
+      "pattern": "Uniform pattern with 0 one bits",
+      "computation": "Count of label 0 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 30
+    },
+    {
+      "index": 31,
+      "name": "lbp.grid.r0.c2.bin_01",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 2,
+      "region_bounds": [
+        0,
+        31,
+        63,
+        94
+      ],
+      "lbp_label": 1,
+      "pattern": "Uniform pattern with 1 one bits",
+      "computation": "Count of label 1 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 31
+    },
+    {
+      "index": 32,
+      "name": "lbp.grid.r0.c2.bin_02",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 2,
+      "region_bounds": [
+        0,
+        31,
+        63,
+        94
+      ],
+      "lbp_label": 2,
+      "pattern": "Uniform pattern with 2 one bits",
+      "computation": "Count of label 2 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 32
+    },
+    {
+      "index": 33,
+      "name": "lbp.grid.r0.c2.bin_03",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 2,
+      "region_bounds": [
+        0,
+        31,
+        63,
+        94
+      ],
+      "lbp_label": 3,
+      "pattern": "Uniform pattern with 3 one bits",
+      "computation": "Count of label 3 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 33
+    },
+    {
+      "index": 34,
+      "name": "lbp.grid.r0.c2.bin_04",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 2,
+      "region_bounds": [
+        0,
+        31,
+        63,
+        94
+      ],
+      "lbp_label": 4,
+      "pattern": "Uniform pattern with 4 one bits",
+      "computation": "Count of label 4 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 34
+    },
+    {
+      "index": 35,
+      "name": "lbp.grid.r0.c2.bin_05",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 2,
+      "region_bounds": [
+        0,
+        31,
+        63,
+        94
+      ],
+      "lbp_label": 5,
+      "pattern": "Uniform pattern with 5 one bits",
+      "computation": "Count of label 5 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 35
+    },
+    {
+      "index": 36,
+      "name": "lbp.grid.r0.c2.bin_06",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 2,
+      "region_bounds": [
+        0,
+        31,
+        63,
+        94
+      ],
+      "lbp_label": 6,
+      "pattern": "Uniform pattern with 6 one bits",
+      "computation": "Count of label 6 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 36
+    },
+    {
+      "index": 37,
+      "name": "lbp.grid.r0.c2.bin_07",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 2,
+      "region_bounds": [
+        0,
+        31,
+        63,
+        94
+      ],
+      "lbp_label": 7,
+      "pattern": "Uniform pattern with 7 one bits",
+      "computation": "Count of label 7 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 37
+    },
+    {
+      "index": 38,
+      "name": "lbp.grid.r0.c2.bin_08",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 2,
+      "region_bounds": [
+        0,
+        31,
+        63,
+        94
+      ],
+      "lbp_label": 8,
+      "pattern": "Uniform pattern with 8 one bits",
+      "computation": "Count of label 8 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 38
+    },
+    {
+      "index": 39,
+      "name": "lbp.grid.r0.c2.bin_09",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 2,
+      "region_bounds": [
+        0,
+        31,
+        63,
+        94
+      ],
+      "lbp_label": 9,
+      "pattern": "Nonuniform pattern: more than two circular transitions",
+      "computation": "Count of label 9 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 39
+    },
+    {
+      "index": 40,
+      "name": "lbp.grid.r0.c3.bin_00",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 3,
+      "region_bounds": [
+        0,
+        31,
+        94,
+        126
+      ],
+      "lbp_label": 0,
+      "pattern": "Uniform pattern with 0 one bits",
+      "computation": "Count of label 0 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 40
+    },
+    {
+      "index": 41,
+      "name": "lbp.grid.r0.c3.bin_01",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 3,
+      "region_bounds": [
+        0,
+        31,
+        94,
+        126
+      ],
+      "lbp_label": 1,
+      "pattern": "Uniform pattern with 1 one bits",
+      "computation": "Count of label 1 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 41
+    },
+    {
+      "index": 42,
+      "name": "lbp.grid.r0.c3.bin_02",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 3,
+      "region_bounds": [
+        0,
+        31,
+        94,
+        126
+      ],
+      "lbp_label": 2,
+      "pattern": "Uniform pattern with 2 one bits",
+      "computation": "Count of label 2 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 42
+    },
+    {
+      "index": 43,
+      "name": "lbp.grid.r0.c3.bin_03",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 3,
+      "region_bounds": [
+        0,
+        31,
+        94,
+        126
+      ],
+      "lbp_label": 3,
+      "pattern": "Uniform pattern with 3 one bits",
+      "computation": "Count of label 3 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 43
+    },
+    {
+      "index": 44,
+      "name": "lbp.grid.r0.c3.bin_04",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 3,
+      "region_bounds": [
+        0,
+        31,
+        94,
+        126
+      ],
+      "lbp_label": 4,
+      "pattern": "Uniform pattern with 4 one bits",
+      "computation": "Count of label 4 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 44
+    },
+    {
+      "index": 45,
+      "name": "lbp.grid.r0.c3.bin_05",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 3,
+      "region_bounds": [
+        0,
+        31,
+        94,
+        126
+      ],
+      "lbp_label": 5,
+      "pattern": "Uniform pattern with 5 one bits",
+      "computation": "Count of label 5 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 45
+    },
+    {
+      "index": 46,
+      "name": "lbp.grid.r0.c3.bin_06",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 3,
+      "region_bounds": [
+        0,
+        31,
+        94,
+        126
+      ],
+      "lbp_label": 6,
+      "pattern": "Uniform pattern with 6 one bits",
+      "computation": "Count of label 6 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 46
+    },
+    {
+      "index": 47,
+      "name": "lbp.grid.r0.c3.bin_07",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 3,
+      "region_bounds": [
+        0,
+        31,
+        94,
+        126
+      ],
+      "lbp_label": 7,
+      "pattern": "Uniform pattern with 7 one bits",
+      "computation": "Count of label 7 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 47
+    },
+    {
+      "index": 48,
+      "name": "lbp.grid.r0.c3.bin_08",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 3,
+      "region_bounds": [
+        0,
+        31,
+        94,
+        126
+      ],
+      "lbp_label": 8,
+      "pattern": "Uniform pattern with 8 one bits",
+      "computation": "Count of label 8 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 48
+    },
+    {
+      "index": 49,
+      "name": "lbp.grid.r0.c3.bin_09",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 0,
+      "grid_col": 3,
+      "region_bounds": [
+        0,
+        31,
+        94,
+        126
+      ],
+      "lbp_label": 9,
+      "pattern": "Nonuniform pattern: more than two circular transitions",
+      "computation": "Count of label 9 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 49
+    },
+    {
+      "index": 50,
+      "name": "lbp.grid.r1.c0.bin_00",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 0,
+      "region_bounds": [
+        31,
+        63,
+        0,
+        31
+      ],
+      "lbp_label": 0,
+      "pattern": "Uniform pattern with 0 one bits",
+      "computation": "Count of label 0 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 50
+    },
+    {
+      "index": 51,
+      "name": "lbp.grid.r1.c0.bin_01",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 0,
+      "region_bounds": [
+        31,
+        63,
+        0,
+        31
+      ],
+      "lbp_label": 1,
+      "pattern": "Uniform pattern with 1 one bits",
+      "computation": "Count of label 1 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 51
+    },
+    {
+      "index": 52,
+      "name": "lbp.grid.r1.c0.bin_02",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 0,
+      "region_bounds": [
+        31,
+        63,
+        0,
+        31
+      ],
+      "lbp_label": 2,
+      "pattern": "Uniform pattern with 2 one bits",
+      "computation": "Count of label 2 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 52
+    },
+    {
+      "index": 53,
+      "name": "lbp.grid.r1.c0.bin_03",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 0,
+      "region_bounds": [
+        31,
+        63,
+        0,
+        31
+      ],
+      "lbp_label": 3,
+      "pattern": "Uniform pattern with 3 one bits",
+      "computation": "Count of label 3 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 53
+    },
+    {
+      "index": 54,
+      "name": "lbp.grid.r1.c0.bin_04",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 0,
+      "region_bounds": [
+        31,
+        63,
+        0,
+        31
+      ],
+      "lbp_label": 4,
+      "pattern": "Uniform pattern with 4 one bits",
+      "computation": "Count of label 4 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 54
+    },
+    {
+      "index": 55,
+      "name": "lbp.grid.r1.c0.bin_05",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 0,
+      "region_bounds": [
+        31,
+        63,
+        0,
+        31
+      ],
+      "lbp_label": 5,
+      "pattern": "Uniform pattern with 5 one bits",
+      "computation": "Count of label 5 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 55
+    },
+    {
+      "index": 56,
+      "name": "lbp.grid.r1.c0.bin_06",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 0,
+      "region_bounds": [
+        31,
+        63,
+        0,
+        31
+      ],
+      "lbp_label": 6,
+      "pattern": "Uniform pattern with 6 one bits",
+      "computation": "Count of label 6 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 56
+    },
+    {
+      "index": 57,
+      "name": "lbp.grid.r1.c0.bin_07",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 0,
+      "region_bounds": [
+        31,
+        63,
+        0,
+        31
+      ],
+      "lbp_label": 7,
+      "pattern": "Uniform pattern with 7 one bits",
+      "computation": "Count of label 7 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 57
+    },
+    {
+      "index": 58,
+      "name": "lbp.grid.r1.c0.bin_08",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 0,
+      "region_bounds": [
+        31,
+        63,
+        0,
+        31
+      ],
+      "lbp_label": 8,
+      "pattern": "Uniform pattern with 8 one bits",
+      "computation": "Count of label 8 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 58
+    },
+    {
+      "index": 59,
+      "name": "lbp.grid.r1.c0.bin_09",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 0,
+      "region_bounds": [
+        31,
+        63,
+        0,
+        31
+      ],
+      "lbp_label": 9,
+      "pattern": "Nonuniform pattern: more than two circular transitions",
+      "computation": "Count of label 9 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 59
+    },
+    {
+      "index": 60,
+      "name": "lbp.grid.r1.c1.bin_00",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 1,
+      "region_bounds": [
+        31,
+        63,
+        31,
+        63
+      ],
+      "lbp_label": 0,
+      "pattern": "Uniform pattern with 0 one bits",
+      "computation": "Count of label 0 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 60
+    },
+    {
+      "index": 61,
+      "name": "lbp.grid.r1.c1.bin_01",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 1,
+      "region_bounds": [
+        31,
+        63,
+        31,
+        63
+      ],
+      "lbp_label": 1,
+      "pattern": "Uniform pattern with 1 one bits",
+      "computation": "Count of label 1 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 61
+    },
+    {
+      "index": 62,
+      "name": "lbp.grid.r1.c1.bin_02",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 1,
+      "region_bounds": [
+        31,
+        63,
+        31,
+        63
+      ],
+      "lbp_label": 2,
+      "pattern": "Uniform pattern with 2 one bits",
+      "computation": "Count of label 2 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 62
+    },
+    {
+      "index": 63,
+      "name": "lbp.grid.r1.c1.bin_03",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 1,
+      "region_bounds": [
+        31,
+        63,
+        31,
+        63
+      ],
+      "lbp_label": 3,
+      "pattern": "Uniform pattern with 3 one bits",
+      "computation": "Count of label 3 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 63
+    },
+    {
+      "index": 64,
+      "name": "lbp.grid.r1.c1.bin_04",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 1,
+      "region_bounds": [
+        31,
+        63,
+        31,
+        63
+      ],
+      "lbp_label": 4,
+      "pattern": "Uniform pattern with 4 one bits",
+      "computation": "Count of label 4 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 64
+    },
+    {
+      "index": 65,
+      "name": "lbp.grid.r1.c1.bin_05",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 1,
+      "region_bounds": [
+        31,
+        63,
+        31,
+        63
+      ],
+      "lbp_label": 5,
+      "pattern": "Uniform pattern with 5 one bits",
+      "computation": "Count of label 5 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 65
+    },
+    {
+      "index": 66,
+      "name": "lbp.grid.r1.c1.bin_06",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 1,
+      "region_bounds": [
+        31,
+        63,
+        31,
+        63
+      ],
+      "lbp_label": 6,
+      "pattern": "Uniform pattern with 6 one bits",
+      "computation": "Count of label 6 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 66
+    },
+    {
+      "index": 67,
+      "name": "lbp.grid.r1.c1.bin_07",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 1,
+      "region_bounds": [
+        31,
+        63,
+        31,
+        63
+      ],
+      "lbp_label": 7,
+      "pattern": "Uniform pattern with 7 one bits",
+      "computation": "Count of label 7 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 67
+    },
+    {
+      "index": 68,
+      "name": "lbp.grid.r1.c1.bin_08",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 1,
+      "region_bounds": [
+        31,
+        63,
+        31,
+        63
+      ],
+      "lbp_label": 8,
+      "pattern": "Uniform pattern with 8 one bits",
+      "computation": "Count of label 8 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 68
+    },
+    {
+      "index": 69,
+      "name": "lbp.grid.r1.c1.bin_09",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 1,
+      "region_bounds": [
+        31,
+        63,
+        31,
+        63
+      ],
+      "lbp_label": 9,
+      "pattern": "Nonuniform pattern: more than two circular transitions",
+      "computation": "Count of label 9 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 69
+    },
+    {
+      "index": 70,
+      "name": "lbp.grid.r1.c2.bin_00",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 2,
+      "region_bounds": [
+        31,
+        63,
+        63,
+        94
+      ],
+      "lbp_label": 0,
+      "pattern": "Uniform pattern with 0 one bits",
+      "computation": "Count of label 0 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 70
+    },
+    {
+      "index": 71,
+      "name": "lbp.grid.r1.c2.bin_01",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 2,
+      "region_bounds": [
+        31,
+        63,
+        63,
+        94
+      ],
+      "lbp_label": 1,
+      "pattern": "Uniform pattern with 1 one bits",
+      "computation": "Count of label 1 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 71
+    },
+    {
+      "index": 72,
+      "name": "lbp.grid.r1.c2.bin_02",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 2,
+      "region_bounds": [
+        31,
+        63,
+        63,
+        94
+      ],
+      "lbp_label": 2,
+      "pattern": "Uniform pattern with 2 one bits",
+      "computation": "Count of label 2 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 72
+    },
+    {
+      "index": 73,
+      "name": "lbp.grid.r1.c2.bin_03",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 2,
+      "region_bounds": [
+        31,
+        63,
+        63,
+        94
+      ],
+      "lbp_label": 3,
+      "pattern": "Uniform pattern with 3 one bits",
+      "computation": "Count of label 3 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 73
+    },
+    {
+      "index": 74,
+      "name": "lbp.grid.r1.c2.bin_04",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 2,
+      "region_bounds": [
+        31,
+        63,
+        63,
+        94
+      ],
+      "lbp_label": 4,
+      "pattern": "Uniform pattern with 4 one bits",
+      "computation": "Count of label 4 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 74
+    },
+    {
+      "index": 75,
+      "name": "lbp.grid.r1.c2.bin_05",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 2,
+      "region_bounds": [
+        31,
+        63,
+        63,
+        94
+      ],
+      "lbp_label": 5,
+      "pattern": "Uniform pattern with 5 one bits",
+      "computation": "Count of label 5 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 75
+    },
+    {
+      "index": 76,
+      "name": "lbp.grid.r1.c2.bin_06",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 2,
+      "region_bounds": [
+        31,
+        63,
+        63,
+        94
+      ],
+      "lbp_label": 6,
+      "pattern": "Uniform pattern with 6 one bits",
+      "computation": "Count of label 6 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 76
+    },
+    {
+      "index": 77,
+      "name": "lbp.grid.r1.c2.bin_07",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 2,
+      "region_bounds": [
+        31,
+        63,
+        63,
+        94
+      ],
+      "lbp_label": 7,
+      "pattern": "Uniform pattern with 7 one bits",
+      "computation": "Count of label 7 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 77
+    },
+    {
+      "index": 78,
+      "name": "lbp.grid.r1.c2.bin_08",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 2,
+      "region_bounds": [
+        31,
+        63,
+        63,
+        94
+      ],
+      "lbp_label": 8,
+      "pattern": "Uniform pattern with 8 one bits",
+      "computation": "Count of label 8 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 78
+    },
+    {
+      "index": 79,
+      "name": "lbp.grid.r1.c2.bin_09",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 2,
+      "region_bounds": [
+        31,
+        63,
+        63,
+        94
+      ],
+      "lbp_label": 9,
+      "pattern": "Nonuniform pattern: more than two circular transitions",
+      "computation": "Count of label 9 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 79
+    },
+    {
+      "index": 80,
+      "name": "lbp.grid.r1.c3.bin_00",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 3,
+      "region_bounds": [
+        31,
+        63,
+        94,
+        126
+      ],
+      "lbp_label": 0,
+      "pattern": "Uniform pattern with 0 one bits",
+      "computation": "Count of label 0 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 80
+    },
+    {
+      "index": 81,
+      "name": "lbp.grid.r1.c3.bin_01",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 3,
+      "region_bounds": [
+        31,
+        63,
+        94,
+        126
+      ],
+      "lbp_label": 1,
+      "pattern": "Uniform pattern with 1 one bits",
+      "computation": "Count of label 1 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 81
+    },
+    {
+      "index": 82,
+      "name": "lbp.grid.r1.c3.bin_02",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 3,
+      "region_bounds": [
+        31,
+        63,
+        94,
+        126
+      ],
+      "lbp_label": 2,
+      "pattern": "Uniform pattern with 2 one bits",
+      "computation": "Count of label 2 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 82
+    },
+    {
+      "index": 83,
+      "name": "lbp.grid.r1.c3.bin_03",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 3,
+      "region_bounds": [
+        31,
+        63,
+        94,
+        126
+      ],
+      "lbp_label": 3,
+      "pattern": "Uniform pattern with 3 one bits",
+      "computation": "Count of label 3 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 83
+    },
+    {
+      "index": 84,
+      "name": "lbp.grid.r1.c3.bin_04",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 3,
+      "region_bounds": [
+        31,
+        63,
+        94,
+        126
+      ],
+      "lbp_label": 4,
+      "pattern": "Uniform pattern with 4 one bits",
+      "computation": "Count of label 4 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 84
+    },
+    {
+      "index": 85,
+      "name": "lbp.grid.r1.c3.bin_05",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 3,
+      "region_bounds": [
+        31,
+        63,
+        94,
+        126
+      ],
+      "lbp_label": 5,
+      "pattern": "Uniform pattern with 5 one bits",
+      "computation": "Count of label 5 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 85
+    },
+    {
+      "index": 86,
+      "name": "lbp.grid.r1.c3.bin_06",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 3,
+      "region_bounds": [
+        31,
+        63,
+        94,
+        126
+      ],
+      "lbp_label": 6,
+      "pattern": "Uniform pattern with 6 one bits",
+      "computation": "Count of label 6 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 86
+    },
+    {
+      "index": 87,
+      "name": "lbp.grid.r1.c3.bin_07",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 3,
+      "region_bounds": [
+        31,
+        63,
+        94,
+        126
+      ],
+      "lbp_label": 7,
+      "pattern": "Uniform pattern with 7 one bits",
+      "computation": "Count of label 7 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 87
+    },
+    {
+      "index": 88,
+      "name": "lbp.grid.r1.c3.bin_08",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 3,
+      "region_bounds": [
+        31,
+        63,
+        94,
+        126
+      ],
+      "lbp_label": 8,
+      "pattern": "Uniform pattern with 8 one bits",
+      "computation": "Count of label 8 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 88
+    },
+    {
+      "index": 89,
+      "name": "lbp.grid.r1.c3.bin_09",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 1,
+      "grid_col": 3,
+      "region_bounds": [
+        31,
+        63,
+        94,
+        126
+      ],
+      "lbp_label": 9,
+      "pattern": "Nonuniform pattern: more than two circular transitions",
+      "computation": "Count of label 9 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 89
+    },
+    {
+      "index": 90,
+      "name": "lbp.grid.r2.c0.bin_00",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 0,
+      "region_bounds": [
+        63,
+        94,
+        0,
+        31
+      ],
+      "lbp_label": 0,
+      "pattern": "Uniform pattern with 0 one bits",
+      "computation": "Count of label 0 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 90
+    },
+    {
+      "index": 91,
+      "name": "lbp.grid.r2.c0.bin_01",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 0,
+      "region_bounds": [
+        63,
+        94,
+        0,
+        31
+      ],
+      "lbp_label": 1,
+      "pattern": "Uniform pattern with 1 one bits",
+      "computation": "Count of label 1 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 91
+    },
+    {
+      "index": 92,
+      "name": "lbp.grid.r2.c0.bin_02",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 0,
+      "region_bounds": [
+        63,
+        94,
+        0,
+        31
+      ],
+      "lbp_label": 2,
+      "pattern": "Uniform pattern with 2 one bits",
+      "computation": "Count of label 2 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 92
+    },
+    {
+      "index": 93,
+      "name": "lbp.grid.r2.c0.bin_03",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 0,
+      "region_bounds": [
+        63,
+        94,
+        0,
+        31
+      ],
+      "lbp_label": 3,
+      "pattern": "Uniform pattern with 3 one bits",
+      "computation": "Count of label 3 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 93
+    },
+    {
+      "index": 94,
+      "name": "lbp.grid.r2.c0.bin_04",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 0,
+      "region_bounds": [
+        63,
+        94,
+        0,
+        31
+      ],
+      "lbp_label": 4,
+      "pattern": "Uniform pattern with 4 one bits",
+      "computation": "Count of label 4 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 94
+    },
+    {
+      "index": 95,
+      "name": "lbp.grid.r2.c0.bin_05",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 0,
+      "region_bounds": [
+        63,
+        94,
+        0,
+        31
+      ],
+      "lbp_label": 5,
+      "pattern": "Uniform pattern with 5 one bits",
+      "computation": "Count of label 5 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 95
+    },
+    {
+      "index": 96,
+      "name": "lbp.grid.r2.c0.bin_06",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 0,
+      "region_bounds": [
+        63,
+        94,
+        0,
+        31
+      ],
+      "lbp_label": 6,
+      "pattern": "Uniform pattern with 6 one bits",
+      "computation": "Count of label 6 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 96
+    },
+    {
+      "index": 97,
+      "name": "lbp.grid.r2.c0.bin_07",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 0,
+      "region_bounds": [
+        63,
+        94,
+        0,
+        31
+      ],
+      "lbp_label": 7,
+      "pattern": "Uniform pattern with 7 one bits",
+      "computation": "Count of label 7 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 97
+    },
+    {
+      "index": 98,
+      "name": "lbp.grid.r2.c0.bin_08",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 0,
+      "region_bounds": [
+        63,
+        94,
+        0,
+        31
+      ],
+      "lbp_label": 8,
+      "pattern": "Uniform pattern with 8 one bits",
+      "computation": "Count of label 8 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 98
+    },
+    {
+      "index": 99,
+      "name": "lbp.grid.r2.c0.bin_09",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 0,
+      "region_bounds": [
+        63,
+        94,
+        0,
+        31
+      ],
+      "lbp_label": 9,
+      "pattern": "Nonuniform pattern: more than two circular transitions",
+      "computation": "Count of label 9 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 99
+    },
+    {
+      "index": 100,
+      "name": "lbp.grid.r2.c1.bin_00",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 1,
+      "region_bounds": [
+        63,
+        94,
+        31,
+        63
+      ],
+      "lbp_label": 0,
+      "pattern": "Uniform pattern with 0 one bits",
+      "computation": "Count of label 0 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 100
+    },
+    {
+      "index": 101,
+      "name": "lbp.grid.r2.c1.bin_01",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 1,
+      "region_bounds": [
+        63,
+        94,
+        31,
+        63
+      ],
+      "lbp_label": 1,
+      "pattern": "Uniform pattern with 1 one bits",
+      "computation": "Count of label 1 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 101
+    },
+    {
+      "index": 102,
+      "name": "lbp.grid.r2.c1.bin_02",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 1,
+      "region_bounds": [
+        63,
+        94,
+        31,
+        63
+      ],
+      "lbp_label": 2,
+      "pattern": "Uniform pattern with 2 one bits",
+      "computation": "Count of label 2 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 102
+    },
+    {
+      "index": 103,
+      "name": "lbp.grid.r2.c1.bin_03",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 1,
+      "region_bounds": [
+        63,
+        94,
+        31,
+        63
+      ],
+      "lbp_label": 3,
+      "pattern": "Uniform pattern with 3 one bits",
+      "computation": "Count of label 3 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 103
+    },
+    {
+      "index": 104,
+      "name": "lbp.grid.r2.c1.bin_04",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 1,
+      "region_bounds": [
+        63,
+        94,
+        31,
+        63
+      ],
+      "lbp_label": 4,
+      "pattern": "Uniform pattern with 4 one bits",
+      "computation": "Count of label 4 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 104
+    },
+    {
+      "index": 105,
+      "name": "lbp.grid.r2.c1.bin_05",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 1,
+      "region_bounds": [
+        63,
+        94,
+        31,
+        63
+      ],
+      "lbp_label": 5,
+      "pattern": "Uniform pattern with 5 one bits",
+      "computation": "Count of label 5 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 105
+    },
+    {
+      "index": 106,
+      "name": "lbp.grid.r2.c1.bin_06",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 1,
+      "region_bounds": [
+        63,
+        94,
+        31,
+        63
+      ],
+      "lbp_label": 6,
+      "pattern": "Uniform pattern with 6 one bits",
+      "computation": "Count of label 6 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 106
+    },
+    {
+      "index": 107,
+      "name": "lbp.grid.r2.c1.bin_07",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 1,
+      "region_bounds": [
+        63,
+        94,
+        31,
+        63
+      ],
+      "lbp_label": 7,
+      "pattern": "Uniform pattern with 7 one bits",
+      "computation": "Count of label 7 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 107
+    },
+    {
+      "index": 108,
+      "name": "lbp.grid.r2.c1.bin_08",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 1,
+      "region_bounds": [
+        63,
+        94,
+        31,
+        63
+      ],
+      "lbp_label": 8,
+      "pattern": "Uniform pattern with 8 one bits",
+      "computation": "Count of label 8 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 108
+    },
+    {
+      "index": 109,
+      "name": "lbp.grid.r2.c1.bin_09",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 1,
+      "region_bounds": [
+        63,
+        94,
+        31,
+        63
+      ],
+      "lbp_label": 9,
+      "pattern": "Nonuniform pattern: more than two circular transitions",
+      "computation": "Count of label 9 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 109
+    },
+    {
+      "index": 110,
+      "name": "lbp.grid.r2.c2.bin_00",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 2,
+      "region_bounds": [
+        63,
+        94,
+        63,
+        94
+      ],
+      "lbp_label": 0,
+      "pattern": "Uniform pattern with 0 one bits",
+      "computation": "Count of label 0 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 110
+    },
+    {
+      "index": 111,
+      "name": "lbp.grid.r2.c2.bin_01",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 2,
+      "region_bounds": [
+        63,
+        94,
+        63,
+        94
+      ],
+      "lbp_label": 1,
+      "pattern": "Uniform pattern with 1 one bits",
+      "computation": "Count of label 1 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 111
+    },
+    {
+      "index": 112,
+      "name": "lbp.grid.r2.c2.bin_02",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 2,
+      "region_bounds": [
+        63,
+        94,
+        63,
+        94
+      ],
+      "lbp_label": 2,
+      "pattern": "Uniform pattern with 2 one bits",
+      "computation": "Count of label 2 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 112
+    },
+    {
+      "index": 113,
+      "name": "lbp.grid.r2.c2.bin_03",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 2,
+      "region_bounds": [
+        63,
+        94,
+        63,
+        94
+      ],
+      "lbp_label": 3,
+      "pattern": "Uniform pattern with 3 one bits",
+      "computation": "Count of label 3 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 113
+    },
+    {
+      "index": 114,
+      "name": "lbp.grid.r2.c2.bin_04",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 2,
+      "region_bounds": [
+        63,
+        94,
+        63,
+        94
+      ],
+      "lbp_label": 4,
+      "pattern": "Uniform pattern with 4 one bits",
+      "computation": "Count of label 4 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 114
+    },
+    {
+      "index": 115,
+      "name": "lbp.grid.r2.c2.bin_05",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 2,
+      "region_bounds": [
+        63,
+        94,
+        63,
+        94
+      ],
+      "lbp_label": 5,
+      "pattern": "Uniform pattern with 5 one bits",
+      "computation": "Count of label 5 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 115
+    },
+    {
+      "index": 116,
+      "name": "lbp.grid.r2.c2.bin_06",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 2,
+      "region_bounds": [
+        63,
+        94,
+        63,
+        94
+      ],
+      "lbp_label": 6,
+      "pattern": "Uniform pattern with 6 one bits",
+      "computation": "Count of label 6 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 116
+    },
+    {
+      "index": 117,
+      "name": "lbp.grid.r2.c2.bin_07",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 2,
+      "region_bounds": [
+        63,
+        94,
+        63,
+        94
+      ],
+      "lbp_label": 7,
+      "pattern": "Uniform pattern with 7 one bits",
+      "computation": "Count of label 7 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 117
+    },
+    {
+      "index": 118,
+      "name": "lbp.grid.r2.c2.bin_08",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 2,
+      "region_bounds": [
+        63,
+        94,
+        63,
+        94
+      ],
+      "lbp_label": 8,
+      "pattern": "Uniform pattern with 8 one bits",
+      "computation": "Count of label 8 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 118
+    },
+    {
+      "index": 119,
+      "name": "lbp.grid.r2.c2.bin_09",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 2,
+      "region_bounds": [
+        63,
+        94,
+        63,
+        94
+      ],
+      "lbp_label": 9,
+      "pattern": "Nonuniform pattern: more than two circular transitions",
+      "computation": "Count of label 9 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 119
+    },
+    {
+      "index": 120,
+      "name": "lbp.grid.r2.c3.bin_00",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 3,
+      "region_bounds": [
+        63,
+        94,
+        94,
+        126
+      ],
+      "lbp_label": 0,
+      "pattern": "Uniform pattern with 0 one bits",
+      "computation": "Count of label 0 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 120
+    },
+    {
+      "index": 121,
+      "name": "lbp.grid.r2.c3.bin_01",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 3,
+      "region_bounds": [
+        63,
+        94,
+        94,
+        126
+      ],
+      "lbp_label": 1,
+      "pattern": "Uniform pattern with 1 one bits",
+      "computation": "Count of label 1 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 121
+    },
+    {
+      "index": 122,
+      "name": "lbp.grid.r2.c3.bin_02",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 3,
+      "region_bounds": [
+        63,
+        94,
+        94,
+        126
+      ],
+      "lbp_label": 2,
+      "pattern": "Uniform pattern with 2 one bits",
+      "computation": "Count of label 2 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 122
+    },
+    {
+      "index": 123,
+      "name": "lbp.grid.r2.c3.bin_03",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 3,
+      "region_bounds": [
+        63,
+        94,
+        94,
+        126
+      ],
+      "lbp_label": 3,
+      "pattern": "Uniform pattern with 3 one bits",
+      "computation": "Count of label 3 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 123
+    },
+    {
+      "index": 124,
+      "name": "lbp.grid.r2.c3.bin_04",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 3,
+      "region_bounds": [
+        63,
+        94,
+        94,
+        126
+      ],
+      "lbp_label": 4,
+      "pattern": "Uniform pattern with 4 one bits",
+      "computation": "Count of label 4 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 124
+    },
+    {
+      "index": 125,
+      "name": "lbp.grid.r2.c3.bin_05",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 3,
+      "region_bounds": [
+        63,
+        94,
+        94,
+        126
+      ],
+      "lbp_label": 5,
+      "pattern": "Uniform pattern with 5 one bits",
+      "computation": "Count of label 5 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 125
+    },
+    {
+      "index": 126,
+      "name": "lbp.grid.r2.c3.bin_06",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 3,
+      "region_bounds": [
+        63,
+        94,
+        94,
+        126
+      ],
+      "lbp_label": 6,
+      "pattern": "Uniform pattern with 6 one bits",
+      "computation": "Count of label 6 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 126
+    },
+    {
+      "index": 127,
+      "name": "lbp.grid.r2.c3.bin_07",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 3,
+      "region_bounds": [
+        63,
+        94,
+        94,
+        126
+      ],
+      "lbp_label": 7,
+      "pattern": "Uniform pattern with 7 one bits",
+      "computation": "Count of label 7 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 127
+    },
+    {
+      "index": 128,
+      "name": "lbp.grid.r2.c3.bin_08",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 3,
+      "region_bounds": [
+        63,
+        94,
+        94,
+        126
+      ],
+      "lbp_label": 8,
+      "pattern": "Uniform pattern with 8 one bits",
+      "computation": "Count of label 8 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 128
+    },
+    {
+      "index": 129,
+      "name": "lbp.grid.r2.c3.bin_09",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 2,
+      "grid_col": 3,
+      "region_bounds": [
+        63,
+        94,
+        94,
+        126
+      ],
+      "lbp_label": 9,
+      "pattern": "Nonuniform pattern: more than two circular transitions",
+      "computation": "Count of label 9 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 129
+    },
+    {
+      "index": 130,
+      "name": "lbp.grid.r3.c0.bin_00",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 0,
+      "region_bounds": [
+        94,
+        126,
+        0,
+        31
+      ],
+      "lbp_label": 0,
+      "pattern": "Uniform pattern with 0 one bits",
+      "computation": "Count of label 0 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 130
+    },
+    {
+      "index": 131,
+      "name": "lbp.grid.r3.c0.bin_01",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 0,
+      "region_bounds": [
+        94,
+        126,
+        0,
+        31
+      ],
+      "lbp_label": 1,
+      "pattern": "Uniform pattern with 1 one bits",
+      "computation": "Count of label 1 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 131
+    },
+    {
+      "index": 132,
+      "name": "lbp.grid.r3.c0.bin_02",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 0,
+      "region_bounds": [
+        94,
+        126,
+        0,
+        31
+      ],
+      "lbp_label": 2,
+      "pattern": "Uniform pattern with 2 one bits",
+      "computation": "Count of label 2 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 132
+    },
+    {
+      "index": 133,
+      "name": "lbp.grid.r3.c0.bin_03",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 0,
+      "region_bounds": [
+        94,
+        126,
+        0,
+        31
+      ],
+      "lbp_label": 3,
+      "pattern": "Uniform pattern with 3 one bits",
+      "computation": "Count of label 3 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 133
+    },
+    {
+      "index": 134,
+      "name": "lbp.grid.r3.c0.bin_04",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 0,
+      "region_bounds": [
+        94,
+        126,
+        0,
+        31
+      ],
+      "lbp_label": 4,
+      "pattern": "Uniform pattern with 4 one bits",
+      "computation": "Count of label 4 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 134
+    },
+    {
+      "index": 135,
+      "name": "lbp.grid.r3.c0.bin_05",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 0,
+      "region_bounds": [
+        94,
+        126,
+        0,
+        31
+      ],
+      "lbp_label": 5,
+      "pattern": "Uniform pattern with 5 one bits",
+      "computation": "Count of label 5 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 135
+    },
+    {
+      "index": 136,
+      "name": "lbp.grid.r3.c0.bin_06",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 0,
+      "region_bounds": [
+        94,
+        126,
+        0,
+        31
+      ],
+      "lbp_label": 6,
+      "pattern": "Uniform pattern with 6 one bits",
+      "computation": "Count of label 6 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 136
+    },
+    {
+      "index": 137,
+      "name": "lbp.grid.r3.c0.bin_07",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 0,
+      "region_bounds": [
+        94,
+        126,
+        0,
+        31
+      ],
+      "lbp_label": 7,
+      "pattern": "Uniform pattern with 7 one bits",
+      "computation": "Count of label 7 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 137
+    },
+    {
+      "index": 138,
+      "name": "lbp.grid.r3.c0.bin_08",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 0,
+      "region_bounds": [
+        94,
+        126,
+        0,
+        31
+      ],
+      "lbp_label": 8,
+      "pattern": "Uniform pattern with 8 one bits",
+      "computation": "Count of label 8 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 138
+    },
+    {
+      "index": 139,
+      "name": "lbp.grid.r3.c0.bin_09",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 0,
+      "region_bounds": [
+        94,
+        126,
+        0,
+        31
+      ],
+      "lbp_label": 9,
+      "pattern": "Nonuniform pattern: more than two circular transitions",
+      "computation": "Count of label 9 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 139
+    },
+    {
+      "index": 140,
+      "name": "lbp.grid.r3.c1.bin_00",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 1,
+      "region_bounds": [
+        94,
+        126,
+        31,
+        63
+      ],
+      "lbp_label": 0,
+      "pattern": "Uniform pattern with 0 one bits",
+      "computation": "Count of label 0 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 140
+    },
+    {
+      "index": 141,
+      "name": "lbp.grid.r3.c1.bin_01",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 1,
+      "region_bounds": [
+        94,
+        126,
+        31,
+        63
+      ],
+      "lbp_label": 1,
+      "pattern": "Uniform pattern with 1 one bits",
+      "computation": "Count of label 1 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 141
+    },
+    {
+      "index": 142,
+      "name": "lbp.grid.r3.c1.bin_02",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 1,
+      "region_bounds": [
+        94,
+        126,
+        31,
+        63
+      ],
+      "lbp_label": 2,
+      "pattern": "Uniform pattern with 2 one bits",
+      "computation": "Count of label 2 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 142
+    },
+    {
+      "index": 143,
+      "name": "lbp.grid.r3.c1.bin_03",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 1,
+      "region_bounds": [
+        94,
+        126,
+        31,
+        63
+      ],
+      "lbp_label": 3,
+      "pattern": "Uniform pattern with 3 one bits",
+      "computation": "Count of label 3 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 143
+    },
+    {
+      "index": 144,
+      "name": "lbp.grid.r3.c1.bin_04",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 1,
+      "region_bounds": [
+        94,
+        126,
+        31,
+        63
+      ],
+      "lbp_label": 4,
+      "pattern": "Uniform pattern with 4 one bits",
+      "computation": "Count of label 4 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 144
+    },
+    {
+      "index": 145,
+      "name": "lbp.grid.r3.c1.bin_05",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 1,
+      "region_bounds": [
+        94,
+        126,
+        31,
+        63
+      ],
+      "lbp_label": 5,
+      "pattern": "Uniform pattern with 5 one bits",
+      "computation": "Count of label 5 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 145
+    },
+    {
+      "index": 146,
+      "name": "lbp.grid.r3.c1.bin_06",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 1,
+      "region_bounds": [
+        94,
+        126,
+        31,
+        63
+      ],
+      "lbp_label": 6,
+      "pattern": "Uniform pattern with 6 one bits",
+      "computation": "Count of label 6 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 146
+    },
+    {
+      "index": 147,
+      "name": "lbp.grid.r3.c1.bin_07",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 1,
+      "region_bounds": [
+        94,
+        126,
+        31,
+        63
+      ],
+      "lbp_label": 7,
+      "pattern": "Uniform pattern with 7 one bits",
+      "computation": "Count of label 7 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 147
+    },
+    {
+      "index": 148,
+      "name": "lbp.grid.r3.c1.bin_08",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 1,
+      "region_bounds": [
+        94,
+        126,
+        31,
+        63
+      ],
+      "lbp_label": 8,
+      "pattern": "Uniform pattern with 8 one bits",
+      "computation": "Count of label 8 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 148
+    },
+    {
+      "index": 149,
+      "name": "lbp.grid.r3.c1.bin_09",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 1,
+      "region_bounds": [
+        94,
+        126,
+        31,
+        63
+      ],
+      "lbp_label": 9,
+      "pattern": "Nonuniform pattern: more than two circular transitions",
+      "computation": "Count of label 9 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 149
+    },
+    {
+      "index": 150,
+      "name": "lbp.grid.r3.c2.bin_00",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 2,
+      "region_bounds": [
+        94,
+        126,
+        63,
+        94
+      ],
+      "lbp_label": 0,
+      "pattern": "Uniform pattern with 0 one bits",
+      "computation": "Count of label 0 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 150
+    },
+    {
+      "index": 151,
+      "name": "lbp.grid.r3.c2.bin_01",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 2,
+      "region_bounds": [
+        94,
+        126,
+        63,
+        94
+      ],
+      "lbp_label": 1,
+      "pattern": "Uniform pattern with 1 one bits",
+      "computation": "Count of label 1 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 151
+    },
+    {
+      "index": 152,
+      "name": "lbp.grid.r3.c2.bin_02",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 2,
+      "region_bounds": [
+        94,
+        126,
+        63,
+        94
+      ],
+      "lbp_label": 2,
+      "pattern": "Uniform pattern with 2 one bits",
+      "computation": "Count of label 2 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 152
+    },
+    {
+      "index": 153,
+      "name": "lbp.grid.r3.c2.bin_03",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 2,
+      "region_bounds": [
+        94,
+        126,
+        63,
+        94
+      ],
+      "lbp_label": 3,
+      "pattern": "Uniform pattern with 3 one bits",
+      "computation": "Count of label 3 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 153
+    },
+    {
+      "index": 154,
+      "name": "lbp.grid.r3.c2.bin_04",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 2,
+      "region_bounds": [
+        94,
+        126,
+        63,
+        94
+      ],
+      "lbp_label": 4,
+      "pattern": "Uniform pattern with 4 one bits",
+      "computation": "Count of label 4 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 154
+    },
+    {
+      "index": 155,
+      "name": "lbp.grid.r3.c2.bin_05",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 2,
+      "region_bounds": [
+        94,
+        126,
+        63,
+        94
+      ],
+      "lbp_label": 5,
+      "pattern": "Uniform pattern with 5 one bits",
+      "computation": "Count of label 5 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 155
+    },
+    {
+      "index": 156,
+      "name": "lbp.grid.r3.c2.bin_06",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 2,
+      "region_bounds": [
+        94,
+        126,
+        63,
+        94
+      ],
+      "lbp_label": 6,
+      "pattern": "Uniform pattern with 6 one bits",
+      "computation": "Count of label 6 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 156
+    },
+    {
+      "index": 157,
+      "name": "lbp.grid.r3.c2.bin_07",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 2,
+      "region_bounds": [
+        94,
+        126,
+        63,
+        94
+      ],
+      "lbp_label": 7,
+      "pattern": "Uniform pattern with 7 one bits",
+      "computation": "Count of label 7 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 157
+    },
+    {
+      "index": 158,
+      "name": "lbp.grid.r3.c2.bin_08",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 2,
+      "region_bounds": [
+        94,
+        126,
+        63,
+        94
+      ],
+      "lbp_label": 8,
+      "pattern": "Uniform pattern with 8 one bits",
+      "computation": "Count of label 8 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 158
+    },
+    {
+      "index": 159,
+      "name": "lbp.grid.r3.c2.bin_09",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 2,
+      "region_bounds": [
+        94,
+        126,
+        63,
+        94
+      ],
+      "lbp_label": 9,
+      "pattern": "Nonuniform pattern: more than two circular transitions",
+      "computation": "Count of label 9 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 159
+    },
+    {
+      "index": 160,
+      "name": "lbp.grid.r3.c3.bin_00",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 3,
+      "region_bounds": [
+        94,
+        126,
+        94,
+        126
+      ],
+      "lbp_label": 0,
+      "pattern": "Uniform pattern with 0 one bits",
+      "computation": "Count of label 0 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 160
+    },
+    {
+      "index": 161,
+      "name": "lbp.grid.r3.c3.bin_01",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 3,
+      "region_bounds": [
+        94,
+        126,
+        94,
+        126
+      ],
+      "lbp_label": 1,
+      "pattern": "Uniform pattern with 1 one bits",
+      "computation": "Count of label 1 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 161
+    },
+    {
+      "index": 162,
+      "name": "lbp.grid.r3.c3.bin_02",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 3,
+      "region_bounds": [
+        94,
+        126,
+        94,
+        126
+      ],
+      "lbp_label": 2,
+      "pattern": "Uniform pattern with 2 one bits",
+      "computation": "Count of label 2 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 162
+    },
+    {
+      "index": 163,
+      "name": "lbp.grid.r3.c3.bin_03",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 3,
+      "region_bounds": [
+        94,
+        126,
+        94,
+        126
+      ],
+      "lbp_label": 3,
+      "pattern": "Uniform pattern with 3 one bits",
+      "computation": "Count of label 3 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 163
+    },
+    {
+      "index": 164,
+      "name": "lbp.grid.r3.c3.bin_04",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 3,
+      "region_bounds": [
+        94,
+        126,
+        94,
+        126
+      ],
+      "lbp_label": 4,
+      "pattern": "Uniform pattern with 4 one bits",
+      "computation": "Count of label 4 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 164
+    },
+    {
+      "index": 165,
+      "name": "lbp.grid.r3.c3.bin_05",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 3,
+      "region_bounds": [
+        94,
+        126,
+        94,
+        126
+      ],
+      "lbp_label": 5,
+      "pattern": "Uniform pattern with 5 one bits",
+      "computation": "Count of label 5 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 165
+    },
+    {
+      "index": 166,
+      "name": "lbp.grid.r3.c3.bin_06",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 3,
+      "region_bounds": [
+        94,
+        126,
+        94,
+        126
+      ],
+      "lbp_label": 6,
+      "pattern": "Uniform pattern with 6 one bits",
+      "computation": "Count of label 6 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 166
+    },
+    {
+      "index": 167,
+      "name": "lbp.grid.r3.c3.bin_07",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 3,
+      "region_bounds": [
+        94,
+        126,
+        94,
+        126
+      ],
+      "lbp_label": 7,
+      "pattern": "Uniform pattern with 7 one bits",
+      "computation": "Count of label 7 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 167
+    },
+    {
+      "index": 168,
+      "name": "lbp.grid.r3.c3.bin_08",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 3,
+      "region_bounds": [
+        94,
+        126,
+        94,
+        126
+      ],
+      "lbp_label": 8,
+      "pattern": "Uniform pattern with 8 one bits",
+      "computation": "Count of label 8 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 168
+    },
+    {
+      "index": 169,
+      "name": "lbp.grid.r3.c3.bin_09",
+      "method": "handcrafted",
+      "subgroup": "lbp",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "region": "grid",
+      "grid_row": 3,
+      "grid_col": 3,
+      "region_bounds": [
+        94,
+        126,
+        94,
+        126
+      ],
+      "lbp_label": 9,
+      "pattern": "Nonuniform pattern: more than two circular transitions",
+      "computation": "Count of label 9 divided by the number of valid LBP centres in this region",
+      "units": "pixel_fraction",
+      "component_index": 169
+    },
+    {
+      "index": 170,
+      "name": "glcm.dr0.dc1.contrast",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        0,
+        1
+      ],
+      "statistic": "contrast",
+      "computation": "sum(P[i,j] * (i-j)**2)",
+      "units": "quantized_level_squared",
+      "component_index": 0
+    },
+    {
+      "index": 171,
+      "name": "glcm.dr0.dc1.homogeneity",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        0,
+        1
+      ],
+      "statistic": "homogeneity",
+      "computation": "sum(P[i,j] / (1 + (i-j)**2))",
+      "units": "dimensionless",
+      "component_index": 1
+    },
+    {
+      "index": 172,
+      "name": "glcm.dr0.dc1.energy",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        0,
+        1
+      ],
+      "statistic": "energy",
+      "computation": "sqrt(sum(P[i,j]**2))",
+      "units": "dimensionless",
+      "component_index": 2
+    },
+    {
+      "index": 173,
+      "name": "glcm.dr0.dc1.correlation",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        0,
+        1
+      ],
+      "statistic": "correlation",
+      "computation": "sum(P[i,j]*(i-mu_i)*(j-mu_j))/(sigma_i*sigma_j); return 1 if either marginal std <= 1e-12",
+      "units": "dimensionless",
+      "component_index": 3
+    },
+    {
+      "index": 174,
+      "name": "glcm.dr0.dc1.entropy",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        0,
+        1
+      ],
+      "statistic": "entropy",
+      "computation": "-sum(P[i,j]*log2(P[i,j])) over positive entries",
+      "units": "bits",
+      "component_index": 4
+    },
+    {
+      "index": 175,
+      "name": "glcm.dr-1.dc1.contrast",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -1,
+        1
+      ],
+      "statistic": "contrast",
+      "computation": "sum(P[i,j] * (i-j)**2)",
+      "units": "quantized_level_squared",
+      "component_index": 5
+    },
+    {
+      "index": 176,
+      "name": "glcm.dr-1.dc1.homogeneity",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -1,
+        1
+      ],
+      "statistic": "homogeneity",
+      "computation": "sum(P[i,j] / (1 + (i-j)**2))",
+      "units": "dimensionless",
+      "component_index": 6
+    },
+    {
+      "index": 177,
+      "name": "glcm.dr-1.dc1.energy",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -1,
+        1
+      ],
+      "statistic": "energy",
+      "computation": "sqrt(sum(P[i,j]**2))",
+      "units": "dimensionless",
+      "component_index": 7
+    },
+    {
+      "index": 178,
+      "name": "glcm.dr-1.dc1.correlation",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -1,
+        1
+      ],
+      "statistic": "correlation",
+      "computation": "sum(P[i,j]*(i-mu_i)*(j-mu_j))/(sigma_i*sigma_j); return 1 if either marginal std <= 1e-12",
+      "units": "dimensionless",
+      "component_index": 8
+    },
+    {
+      "index": 179,
+      "name": "glcm.dr-1.dc1.entropy",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -1,
+        1
+      ],
+      "statistic": "entropy",
+      "computation": "-sum(P[i,j]*log2(P[i,j])) over positive entries",
+      "units": "bits",
+      "component_index": 9
+    },
+    {
+      "index": 180,
+      "name": "glcm.dr-1.dc0.contrast",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -1,
+        0
+      ],
+      "statistic": "contrast",
+      "computation": "sum(P[i,j] * (i-j)**2)",
+      "units": "quantized_level_squared",
+      "component_index": 10
+    },
+    {
+      "index": 181,
+      "name": "glcm.dr-1.dc0.homogeneity",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -1,
+        0
+      ],
+      "statistic": "homogeneity",
+      "computation": "sum(P[i,j] / (1 + (i-j)**2))",
+      "units": "dimensionless",
+      "component_index": 11
+    },
+    {
+      "index": 182,
+      "name": "glcm.dr-1.dc0.energy",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -1,
+        0
+      ],
+      "statistic": "energy",
+      "computation": "sqrt(sum(P[i,j]**2))",
+      "units": "dimensionless",
+      "component_index": 12
+    },
+    {
+      "index": 183,
+      "name": "glcm.dr-1.dc0.correlation",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -1,
+        0
+      ],
+      "statistic": "correlation",
+      "computation": "sum(P[i,j]*(i-mu_i)*(j-mu_j))/(sigma_i*sigma_j); return 1 if either marginal std <= 1e-12",
+      "units": "dimensionless",
+      "component_index": 13
+    },
+    {
+      "index": 184,
+      "name": "glcm.dr-1.dc0.entropy",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -1,
+        0
+      ],
+      "statistic": "entropy",
+      "computation": "-sum(P[i,j]*log2(P[i,j])) over positive entries",
+      "units": "bits",
+      "component_index": 14
+    },
+    {
+      "index": 185,
+      "name": "glcm.dr-1.dc-1.contrast",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -1,
+        -1
+      ],
+      "statistic": "contrast",
+      "computation": "sum(P[i,j] * (i-j)**2)",
+      "units": "quantized_level_squared",
+      "component_index": 15
+    },
+    {
+      "index": 186,
+      "name": "glcm.dr-1.dc-1.homogeneity",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -1,
+        -1
+      ],
+      "statistic": "homogeneity",
+      "computation": "sum(P[i,j] / (1 + (i-j)**2))",
+      "units": "dimensionless",
+      "component_index": 16
+    },
+    {
+      "index": 187,
+      "name": "glcm.dr-1.dc-1.energy",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -1,
+        -1
+      ],
+      "statistic": "energy",
+      "computation": "sqrt(sum(P[i,j]**2))",
+      "units": "dimensionless",
+      "component_index": 17
+    },
+    {
+      "index": 188,
+      "name": "glcm.dr-1.dc-1.correlation",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -1,
+        -1
+      ],
+      "statistic": "correlation",
+      "computation": "sum(P[i,j]*(i-mu_i)*(j-mu_j))/(sigma_i*sigma_j); return 1 if either marginal std <= 1e-12",
+      "units": "dimensionless",
+      "component_index": 18
+    },
+    {
+      "index": 189,
+      "name": "glcm.dr-1.dc-1.entropy",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -1,
+        -1
+      ],
+      "statistic": "entropy",
+      "computation": "-sum(P[i,j]*log2(P[i,j])) over positive entries",
+      "units": "bits",
+      "component_index": 19
+    },
+    {
+      "index": 190,
+      "name": "glcm.dr0.dc2.contrast",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        0,
+        2
+      ],
+      "statistic": "contrast",
+      "computation": "sum(P[i,j] * (i-j)**2)",
+      "units": "quantized_level_squared",
+      "component_index": 20
+    },
+    {
+      "index": 191,
+      "name": "glcm.dr0.dc2.homogeneity",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        0,
+        2
+      ],
+      "statistic": "homogeneity",
+      "computation": "sum(P[i,j] / (1 + (i-j)**2))",
+      "units": "dimensionless",
+      "component_index": 21
+    },
+    {
+      "index": 192,
+      "name": "glcm.dr0.dc2.energy",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        0,
+        2
+      ],
+      "statistic": "energy",
+      "computation": "sqrt(sum(P[i,j]**2))",
+      "units": "dimensionless",
+      "component_index": 22
+    },
+    {
+      "index": 193,
+      "name": "glcm.dr0.dc2.correlation",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        0,
+        2
+      ],
+      "statistic": "correlation",
+      "computation": "sum(P[i,j]*(i-mu_i)*(j-mu_j))/(sigma_i*sigma_j); return 1 if either marginal std <= 1e-12",
+      "units": "dimensionless",
+      "component_index": 23
+    },
+    {
+      "index": 194,
+      "name": "glcm.dr0.dc2.entropy",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        0,
+        2
+      ],
+      "statistic": "entropy",
+      "computation": "-sum(P[i,j]*log2(P[i,j])) over positive entries",
+      "units": "bits",
+      "component_index": 24
+    },
+    {
+      "index": 195,
+      "name": "glcm.dr-2.dc2.contrast",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -2,
+        2
+      ],
+      "statistic": "contrast",
+      "computation": "sum(P[i,j] * (i-j)**2)",
+      "units": "quantized_level_squared",
+      "component_index": 25
+    },
+    {
+      "index": 196,
+      "name": "glcm.dr-2.dc2.homogeneity",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -2,
+        2
+      ],
+      "statistic": "homogeneity",
+      "computation": "sum(P[i,j] / (1 + (i-j)**2))",
+      "units": "dimensionless",
+      "component_index": 26
+    },
+    {
+      "index": 197,
+      "name": "glcm.dr-2.dc2.energy",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -2,
+        2
+      ],
+      "statistic": "energy",
+      "computation": "sqrt(sum(P[i,j]**2))",
+      "units": "dimensionless",
+      "component_index": 27
+    },
+    {
+      "index": 198,
+      "name": "glcm.dr-2.dc2.correlation",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -2,
+        2
+      ],
+      "statistic": "correlation",
+      "computation": "sum(P[i,j]*(i-mu_i)*(j-mu_j))/(sigma_i*sigma_j); return 1 if either marginal std <= 1e-12",
+      "units": "dimensionless",
+      "component_index": 28
+    },
+    {
+      "index": 199,
+      "name": "glcm.dr-2.dc2.entropy",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -2,
+        2
+      ],
+      "statistic": "entropy",
+      "computation": "-sum(P[i,j]*log2(P[i,j])) over positive entries",
+      "units": "bits",
+      "component_index": 29
+    },
+    {
+      "index": 200,
+      "name": "glcm.dr-2.dc0.contrast",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -2,
+        0
+      ],
+      "statistic": "contrast",
+      "computation": "sum(P[i,j] * (i-j)**2)",
+      "units": "quantized_level_squared",
+      "component_index": 30
+    },
+    {
+      "index": 201,
+      "name": "glcm.dr-2.dc0.homogeneity",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -2,
+        0
+      ],
+      "statistic": "homogeneity",
+      "computation": "sum(P[i,j] / (1 + (i-j)**2))",
+      "units": "dimensionless",
+      "component_index": 31
+    },
+    {
+      "index": 202,
+      "name": "glcm.dr-2.dc0.energy",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -2,
+        0
+      ],
+      "statistic": "energy",
+      "computation": "sqrt(sum(P[i,j]**2))",
+      "units": "dimensionless",
+      "component_index": 32
+    },
+    {
+      "index": 203,
+      "name": "glcm.dr-2.dc0.correlation",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -2,
+        0
+      ],
+      "statistic": "correlation",
+      "computation": "sum(P[i,j]*(i-mu_i)*(j-mu_j))/(sigma_i*sigma_j); return 1 if either marginal std <= 1e-12",
+      "units": "dimensionless",
+      "component_index": 33
+    },
+    {
+      "index": 204,
+      "name": "glcm.dr-2.dc0.entropy",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -2,
+        0
+      ],
+      "statistic": "entropy",
+      "computation": "-sum(P[i,j]*log2(P[i,j])) over positive entries",
+      "units": "bits",
+      "component_index": 34
+    },
+    {
+      "index": 205,
+      "name": "glcm.dr-2.dc-2.contrast",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -2,
+        -2
+      ],
+      "statistic": "contrast",
+      "computation": "sum(P[i,j] * (i-j)**2)",
+      "units": "quantized_level_squared",
+      "component_index": 35
+    },
+    {
+      "index": 206,
+      "name": "glcm.dr-2.dc-2.homogeneity",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -2,
+        -2
+      ],
+      "statistic": "homogeneity",
+      "computation": "sum(P[i,j] / (1 + (i-j)**2))",
+      "units": "dimensionless",
+      "component_index": 36
+    },
+    {
+      "index": 207,
+      "name": "glcm.dr-2.dc-2.energy",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -2,
+        -2
+      ],
+      "statistic": "energy",
+      "computation": "sqrt(sum(P[i,j]**2))",
+      "units": "dimensionless",
+      "component_index": 37
+    },
+    {
+      "index": 208,
+      "name": "glcm.dr-2.dc-2.correlation",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -2,
+        -2
+      ],
+      "statistic": "correlation",
+      "computation": "sum(P[i,j]*(i-mu_i)*(j-mu_j))/(sigma_i*sigma_j); return 1 if either marginal std <= 1e-12",
+      "units": "dimensionless",
+      "component_index": 38
+    },
+    {
+      "index": 209,
+      "name": "glcm.dr-2.dc-2.entropy",
+      "method": "handcrafted",
+      "subgroup": "glcm",
+      "dtype": "float64",
+      "preprocessing": "baseline_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "offset_row_col": [
+        -2,
+        -2
+      ],
+      "statistic": "entropy",
+      "computation": "-sum(P[i,j]*log2(P[i,j])) over positive entries",
+      "units": "bits",
+      "component_index": 39
+    }
+  ]
+}

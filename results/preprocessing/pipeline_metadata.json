@@ -1,0 +1,158 @@
+{
+  "image_id": "Abyssinian_101",
+  "label": 0,
+  "split": "train",
+  "selection": "First record in frozen TRAIN order",
+  "original_shape": [
+    313,
+    450,
+    3
+  ],
+  "baseline": "baseline_128",
+  "pipeline_order": [
+    "resize",
+    "filter",
+    "contrast",
+    "normalization"
+  ],
+  "filter_kernel_size": 3,
+  "gaussian_sigma": 1.0,
+  "filter_padding": "numpy reflect",
+  "contrast_and_normalization_channel": "HSV V",
+  "normalization": "clip(127.5 + 42.5 * z, 0, 255); population std; std<=1e-8 unchanged",
+  "resize": "Direct square; INTER_AREA if both dimensions do not grow, otherwise INTER_LINEAR",
+  "histogram": "256 bins; floor(V+0.5); figure uses pixel fractions",
+  "display": "RGB/255; nearest display interpolation",
+  "source_image_sha256": "7bc6ed80b30a7e046ac27409e72b652b2475155840624ae418fcbe686cfb9b26",
+  "config_sha256": "aa526bc16e01545bc7dc298c3ee0468b38ed1a7e982bdc1b2fe9ef8a0abf7f36",
+  "split_manifest_sha256": "0ebbf2e4071b24fd3a8300eb98d1acd5fe23494f4e65b17eae629e83f9b6ed33",
+  "source_sha256": {
+    "preprocessing.py": "f1950ca72f6a6e517ed3cad6c1f702e1f8889d0f5fffca43938070ac993016a1",
+    "filters.py": "b06a88e0eff8cfd91a47df060197e8c34782d8452bc24c7c2286a1e808736d1b",
+    "contrast.py": "e01d80c8ad1163bb74b8c3afc8f5fbaf8690353b0f3ef6aa81ec1de2e3fd0133",
+    "resizing.py": "f012db8e9474e4960bfb9358c8f7a6cb84f07c104384b26ab3ce58e40aff4cb2"
+  },
+  "experiments": [
+    {
+      "name": "baseline_128",
+      "size": 128,
+      "filter": "none",
+      "contrast": "none",
+      "normalize": false
+    },
+    {
+      "name": "mean_128",
+      "size": 128,
+      "filter": "mean",
+      "contrast": "none",
+      "normalize": false
+    },
+    {
+      "name": "gaussian_128",
+      "size": 128,
+      "filter": "gaussian",
+      "contrast": "none",
+      "normalize": false
+    },
+    {
+      "name": "median_128",
+      "size": 128,
+      "filter": "median",
+      "contrast": "none",
+      "normalize": false
+    },
+    {
+      "name": "equalize_128",
+      "size": 128,
+      "filter": "none",
+      "contrast": "equalize",
+      "normalize": false
+    },
+    {
+      "name": "stretch_128",
+      "size": 128,
+      "filter": "none",
+      "contrast": "stretch",
+      "normalize": false
+    },
+    {
+      "name": "normalize_128",
+      "size": 128,
+      "filter": "none",
+      "contrast": "none",
+      "normalize": true
+    },
+    {
+      "name": "baseline_96",
+      "size": 96,
+      "filter": "none",
+      "contrast": "none",
+      "normalize": false
+    },
+    {
+      "name": "baseline_64",
+      "size": 64,
+      "filter": "none",
+      "contrast": "none",
+      "normalize": false
+    }
+  ],
+  "output_shapes": {
+    "baseline_128": [
+      128,
+      128,
+      3
+    ],
+    "mean_128": [
+      128,
+      128,
+      3
+    ],
+    "gaussian_128": [
+      128,
+      128,
+      3
+    ],
+    "median_128": [
+      128,
+      128,
+      3
+    ],
+    "equalize_128": [
+      128,
+      128,
+      3
+    ],
+    "stretch_128": [
+      128,
+      128,
+      3
+    ],
+    "normalize_128": [
+      128,
+      128,
+      3
+    ],
+    "baseline_96": [
+      96,
+      96,
+      3
+    ],
+    "baseline_64": [
+      64,
+      64,
+      3
+    ]
+  },
+  "histogram_pixel_counts": {
+    "baseline_128": 16384,
+    "mean_128": 16384,
+    "gaussian_128": 16384,
+    "median_128": 16384,
+    "equalize_128": 16384,
+    "stretch_128": 16384,
+    "normalize_128": 16384,
+    "baseline_96": 9216,
+    "baseline_64": 4096
+  }
+}

@@ -1,0 +1,33 @@
+﻿# Local Python environment
+/.venv/
+
+# Downloaded dataset
+/Dataset/
+
+# Python and notebook execution caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large generated feature matrices
+/features/**/*.npy
+/features/**/*.npz
+
+# Model weights and checkpoints
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# Downloaded or packaged archives
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Local environment settings
+.env
+.env.*
+!.env.example

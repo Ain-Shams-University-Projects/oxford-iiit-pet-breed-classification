@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "seed": 480,
+  "val_fraction_of_trainval": 0.2,
+  "index_convention": "Zero-based row positions in the specified official list",
+  "row_order": "Ascending official-list index within each saved split",
+  "dataset_root": "D:\\Fall2026\\Vision\\Project\\Dataset\\oxford-iiit-pet",
+  "audit_sha256": "e0913ad3afbc51222a24099ceb05d0a67fe80390359b019e8670e5c57167a73e",
+  "annotation_sha256": {
+    "list.txt": "6a54ab256e22f7a33c6f17a7669e58ea5f6f9c7a080ec2622c205aefd4b354da",
+    "trainval.txt": "408f3f609481b939c94634169e6413414b733a3faeba440cbdcc5c02142eebdc",
+    "test.txt": "a5454003774ffe01f4f322756d3ba5495bae21cb30bb217ab285dbfa2bef245c"
+  },
+  "class_map": {
+    "1": {
+      "name": "Abyssinian",
+      "species_id": 1,
+      "species_breed_id": 1,
+      "label": 0
+    },
+    "2": {
+      "name": "american_bulldog",
+      "species_id": 2,
+      "species_breed_id": 1,
+      "label": 1
+    },
+    "3": {
+      "name": "american_pit_bull_terrier",
+      "species_id": 2,
+      "species_breed_id": 2,
+      "label": 2
+    },
+    "4": {
+      "name": "basset_hound",
+      "species_id": 2,
+      "species_breed_id": 3,
+      "label": 3
+    },
+    "5": {
+      "name": "beagle",
+      "species_id": 2,
+      "species_breed_id": 4,
+      "label": 4
+    },
+    "6": {
+      "name": "Bengal",
+      "species_id": 1,
+      "species_breed_id": 2,
+      "label": 5
+    },
+    "7": {
+      "name": "Birman",
+      "species_id": 1,
+      "species_breed_id": 3,
+      "label": 6
+    },
+    "8": {
+      "name": "Bombay",
+      "species_id": 1,
+      "species_breed_id": 4,
+      "label": 7
+    },
+    "9": {
+      "name": "boxer",
+      "species_id": 2,
+      "species_breed_id": 5,
+      "label": 8
+    },
+    "10": {
+      "name": "British_Shorthair",
+      "species_id": 1,
+      "species_breed_id": 5,
+      "label": 9
+    },
+    "11": {
+      "name": "chihuahua",
+      "species_id": 2,
+      "species_breed_id": 6,
+      "label": 10
+    },
+    "12": {
+      "name": "Egyptian_Mau",
+      "species_id": 1,
+      "species_breed_id": 6,
+      "label": 11
+    },
+    "13": {
+      "name": "english_cocker_spaniel",
+      "species_id": 2,
+      "species_breed_id": 7,
+      "label": 12
+    },
+    "14": {
+      "name": "english_setter",
+      "species_id": 2,
+      "species_breed_id": 8,
+      "label": 13
+    },
+    "15": {
+      "name": "german_shorthaired",
+      "species_id": 2,
+      "species_breed_id": 9,
+      "label": 14
+    },
+    "16": {
+      "name": "great_pyrenees",
+      "species_id": 2,
+      "species_breed_id": 10,
+      "label": 15
+    },
+    "17": {
+      "name": "havanese",
+      "species_id": 2,
+      "species_breed_id": 11,
+      "label": 16
+    },
+    "18": {
+      "name": "japanese_chin",
+      "species_id": 2,
+      "species_breed_id": 12,
+      "label": 17
+    },
+    "19": {
+      "name": "keeshond",
+      "species_id": 2,
+      "species_breed_id": 13,
+      "label": 18
+    },
+    "20": {
+      "name": "leonberger",
+      "species_id": 2,
+      "species_breed_id": 14,
+      "label": 19
+    },
+    "21": {
+      "name": "Maine_Coon",
+      "species_id": 1,
+      "species_breed_id": 7,
+      "label": 20
+    },
+    "22": {
+      "name": "miniature_pinscher",
+      "species_id": 2,
+      "species_breed_id": 15,
+      "label": 21
+    },
+    "23": {
+      "name": "newfoundland",
+      "species_id": 2,
+      "species_breed_id": 16,
+      "label": 22
+    },
+    "24": {
+      "name": "Persian",
+      "species_id": 1,
+      "species_breed_id": 8,
+      "label": 23
+    },
+    "25": {
+      "name": "pomeranian",
+      "species_id": 2,
+      "species_breed_id": 17,
+      "label": 24
+    },
+    "26": {
+      "name": "pug",
+      "species_id": 2,
+      "species_breed_id": 18,
+      "label": 25
+    },
+    "27": {
+      "name": "Ragdoll",
+      "species_id": 1,
+      "species_breed_id": 9,
+      "label": 26
+    },
+    "28": {
+      "name": "Russian_Blue",
+      "species_id": 1,
+      "species_breed_id": 10,
+      "label": 27
+    },
+    "29": {
+      "name": "saint_bernard",
+      "species_id": 2,
+      "species_breed_id": 19,
+      "label": 28
+    },
+    "30": {
+      "name": "samoyed",
+      "species_id": 2,
+      "species_breed_id": 20,
+      "label": 29
+    },
+    "31": {
+      "name": "scottish_terrier",
+      "species_id": 2,
+      "species_breed_id": 21,
+      "label": 30
+    },
+    "32": {
+      "name": "shiba_inu",
+      "species_id": 2,
+      "species_breed_id": 22,
+      "label": 31
+    },
+    "33": {
+      "name": "Siamese",
+      "species_id": 1,
+      "species_breed_id": 11,
+      "label": 32
+    },
+    "34": {
+      "name": "Sphynx",
+      "species_id": 1,
+      "species_breed_id": 12,
+      "label": 33
+    },
+    "35": {
+      "name": "staffordshire_bull_terrier",
+      "species_id": 2,
+      "species_breed_id": 23,
+      "label": 34
+    },
+    "36": {
+      "name": "wheaten_terrier",
+      "species_id": 2,
+      "species_breed_id": 24,
+      "label": 35
+    },
+    "37": {
+      "name": "yorkshire_terrier",
+      "species_id": 2,
+      "species_breed_id": 25,
+      "label": 36
+    }
+  },
+  "annotation_warnings": [
+    {
+      "image_id": "saint_bernard_108",
+      "reason": "Trimap contains no pet pixels"
+    },
+    {
+      "image_id": "Egyptian_Mau_162",
+      "reason": "Trimap contains no pet pixels"
+    },
+    {
+      "image_id": "Egyptian_Mau_165",
+      "reason": "Trimap contains no pet pixels"
+    },
+    {
+      "image_id": "Egyptian_Mau_196",
+      "reason": "Trimap contains no pet pixels"
+    },
+    {
+      "image_id": "leonberger_18",
+      "reason": "Trimap contains no pet pixels"
+    },
+    {
+      "image_id": "miniature_pinscher_14",
+      "reason": "Trimap contains no pet pixels"
+    },
+    {
+      "image_id": "saint_bernard_15",
+      "reason": "Trimap contains no pet pixels"
+    },
+    {
+      "image_id": "Egyptian_Mau_20",
+      "reason": "Trimap contains no pet pixels"
+    },
+    {
+      "image_id": "japanese_chin_199",
+      "reason": "Trimap contains no pet pixels"
+    },
+    {
+      "image_id": "keeshond_7",
+      "reason": "Trimap contains no pet pixels"
+    },
+    {
+      "image_id": "Persian_259",
+      "reason": "Trimap contains no pet pixels"
+    },
+    {
+      "image_id": "saint_bernard_60",
+      "reason": "Trimap contains no pet pixels"
+    },
+    {
+      "image_id": "saint_bernard_78",
+      "reason": "Trimap contains no pet pixels"
+    },
+    {
+      "image_id": "wheaten_terrier_195",
+      "reason": "Trimap contains no pet pixels"
+    }
+  ],
+  "environment": {
+    "python": "3.12.10",
+    "python_executable": "D:\\Fall2026\\Vision\\Project\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1"
+  },
+  "splits": {
+    "train": {
+      "count": 2944,
+      "source_list": "trainval.txt",
+      "per_class_counts": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        77,
+        80,
+        80,
+        80,
+        74,
+        77,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        77,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        79,
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    "val": {
+      "count": 736,
+      "source_list": "trainval.txt",
+      "per_class_counts": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        19,
+        20,
+        20,
+        20,
+        19,
+        19,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        19,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "test": {
+      "count": 3669,
+      "source_list": "test.txt",
+      "per_class_counts": [
+        98,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        88,
+        99,
+        100,
+        100,
+        97,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        99,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        99,
+        100,
+        100,
+        100,
+        89,
+        100,
+        100
+      ]
+    }
+  },
+  "artifact_sha256": {
+    "train_indices.npy": "5daa5ba6654d37839e040f789d49faae04deedb57b4fc64ded4ad3a2435501a2",
+    "train_labels.npy": "4605cdd740e116c62f265d63ba1807614aa3e1432408a18a607aaba018f89b21",
+    "train_ids.json": "47ea4b2481864338101eac203767d1858a7d4e62869bb61c2bc7d342e0e9ca9a",
+    "val_indices.npy": "a446e48b488093680d7f31578587282c14f3ce82ba88b5bf570f46c4304f59c8",
+    "val_labels.npy": "6d1f8683a52a89d8cf07622b90919fa3cbad8e03f9ebbd87ec0d9d13a1383392",
+    "val_ids.json": "73f3ebf01f20b81f406e81c5ccd265aaafe48365be032e45a6f23bfa31a3c3ee",
+    "test_indices.npy": "f745792ffd2896bb588345d6261ff62f0a7c7ac2721533ba61d691e59d5a162a",
+    "test_labels.npy": "c6d49cec50423e6b0b699740c933ae50563da4c3cafe4daed53dec0c912627db",
+    "test_ids.json": "3d332176fd81b61b5998168c70f971411cd18ef285803d2ee976e2848be5020e"
+  }
+}

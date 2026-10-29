@@ -1,0 +1,11 @@
+[
+  {"name": "baseline_128", "size": 128, "filter": "none", "contrast": "none", "normalize": false},
+  {"name": "mean_128", "size": 128, "filter": "mean", "contrast": "none", "normalize": false},
+  {"name": "gaussian_128", "size": 128, "filter": "gaussian", "contrast": "none", "normalize": false},
+  {"name": "median_128", "size": 128, "filter": "median", "contrast": "none", "normalize": false},
+  {"name": "equalize_128", "size": 128, "filter": "none", "contrast": "equalize", "normalize": false},
+  {"name": "stretch_128", "size": 128, "filter": "none", "contrast": "stretch", "normalize": false},
+  {"name": "normalize_128", "size": 128, "filter": "none", "contrast": "none", "normalize": true},
+  {"name": "baseline_96", "size": 96, "filter": "none", "contrast": "none", "normalize": false},
+  {"name": "baseline_64", "size": 64, "filter": "none", "contrast": "none", "normalize": false}
+]
