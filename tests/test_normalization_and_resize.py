@@ -1,11 +1,11 @@
 import numpy as np
 import pytest
 
-from src.contrast import (
+from src.preprocessing.contrast import (
     contrast_rgb,
     normalize_intensity,
 )
-from src.resizing import resize_image
+from src.preprocessing.resizing import resize_image
 
 
 def test_normalization_matches_hand_calculated_z_scores():

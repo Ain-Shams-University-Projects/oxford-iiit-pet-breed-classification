@@ -1,0 +1,74 @@
+{
+  "colour": {
+    "feature_set": "colour",
+    "feature_count": 90,
+    "k": 3,
+    "distance": "cosine",
+    "scaling": "TRAIN population mean/std",
+    "voting": "uniform",
+    "tie_break": "closest neighbour among tied classes",
+    "val_accuracy": 0.12092391304347826,
+    "val_macro_f1": 0.11952453081029905,
+    "prediction_seconds": 0.17360259999986738
+  },
+  "lbp": {
+    "feature_set": "lbp",
+    "feature_count": 170,
+    "k": 3,
+    "distance": "euclidean",
+    "scaling": "TRAIN population mean/std",
+    "voting": "uniform",
+    "tie_break": "closest neighbour among tied classes",
+    "val_accuracy": 0.10869565217391304,
+    "val_macro_f1": 0.10710972393850172,
+    "prediction_seconds": 0.2879954000018188
+  },
+  "glcm": {
+    "feature_set": "glcm",
+    "feature_count": 40,
+    "k": 3,
+    "distance": "cosine",
+    "scaling": "TRAIN population mean/std",
+    "voting": "uniform",
+    "tie_break": "closest neighbour among tied classes",
+    "val_accuracy": 0.08423913043478261,
+    "val_macro_f1": 0.08094403792267886,
+    "prediction_seconds": 0.130083600000944
+  },
+  "hog": {
+    "feature_set": "hog",
+    "feature_count": 8100,
+    "k": 3,
+    "distance": "cosine",
+    "scaling": "TRAIN population mean/std",
+    "voting": "uniform",
+    "tie_break": "closest neighbour among tied classes",
+    "val_accuracy": 0.10869565217391304,
+    "val_macro_f1": 0.10627970187135222,
+    "prediction_seconds": 5.275585699997464
+  },
+  "pooled_hog": {
+    "feature_set": "pooled_hog",
+    "feature_count": 576,
+    "k": 3,
+    "distance": "cosine",
+    "scaling": "TRAIN population mean/std",
+    "voting": "uniform",
+    "tie_break": "closest neighbour among tied classes",
+    "val_accuracy": 0.11548913043478261,
+    "val_macro_f1": 0.11268716137610658,
+    "prediction_seconds": 0.255213399999775
+  },
+  "all_handcrafted": {
+    "feature_set": "all_handcrafted",
+    "feature_count": 8976,
+    "k": 3,
+    "distance": "cosine",
+    "scaling": "TRAIN population mean/std",
+    "voting": "uniform",
+    "tie_break": "closest neighbour among tied classes",
+    "val_accuracy": 0.12771739130434784,
+    "val_macro_f1": 0.12457455286106135,
+    "prediction_seconds": 1.9486867000014172
+  }
+}

@@ -31,3 +31,12 @@ __pycache__/
 .env
 .env.*
 !.env.example
+/data/
+/.vscode/
+__pycache__/
+*.pyc
+._*
+.DS_Store
+.venv/
+venv/
+.env

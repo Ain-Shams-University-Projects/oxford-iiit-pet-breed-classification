@@ -1,0 +1,28 @@
+{
+  "split": "val",
+  "image_count": 736,
+  "vocabulary_sizes": [
+    100,
+    200,
+    500
+  ],
+  "matrix_shapes": {
+    "100": [
+      736,
+      100
+    ],
+    "200": [
+      736,
+      200
+    ],
+    "500": [
+      736,
+      500
+    ]
+  },
+  "histogram_normalisation": "L1",
+  "assignment": "nearest visual word by squared Euclidean distance",
+  "total_image_descriptors": 230286,
+  "images_without_descriptors": 0,
+  "elapsed_seconds": 12.537806799999089
+}

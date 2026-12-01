@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from src.data_io import (
+from src.common.data_io import (
     load_rgb,
     load_sample,
     load_split,

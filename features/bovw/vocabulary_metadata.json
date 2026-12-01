@@ -1,0 +1,36 @@
+{
+  "algorithm": "MiniBatchKMeans",
+  "random_state": 42,
+  "batch_size": 4096,
+  "training_descriptor_count": 539996,
+  "descriptor_dimension": 128,
+  "vocabularies": {
+    "100": {
+      "shape": [
+        100,
+        128
+      ],
+      "dtype": "float32",
+      "inertia": 44760301568.0,
+      "elapsed_seconds": 5.111689599994861
+    },
+    "200": {
+      "shape": [
+        200,
+        128
+      ],
+      "dtype": "float32",
+      "inertia": 41673494528.0,
+      "elapsed_seconds": 7.144647099994472
+    },
+    "500": {
+      "shape": [
+        500,
+        128
+      ],
+      "dtype": "float32",
+      "inertia": 38029275136.0,
+      "elapsed_seconds": 14.246090200002072
+    }
+  }
+}

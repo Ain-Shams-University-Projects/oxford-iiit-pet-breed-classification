@@ -1,0 +1,11 @@
+{
+  "split": "train",
+  "image_size": 224,
+  "descriptor": "OpenCV SIFT",
+  "descriptor_dimension": 128,
+  "maximum_per_image": 200,
+  "image_count": 2944,
+  "total_valid_descriptors": 539996,
+  "images_without_descriptors": 0,
+  "elapsed_seconds": 38.497777399999904
+}

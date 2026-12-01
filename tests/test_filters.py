@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from src.filters import (
+from src.preprocessing.filters import (
     gaussian_filter,
     gaussian_kernel,
     mean_filter,

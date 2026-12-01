@@ -1,0 +1,11 @@
+{
+  "feature_set": "transformer_backbone",
+  "classifier": "1-NN",
+  "distance": "standardized_euclidean",
+  "train_count": 2944,
+  "val_count": 736,
+  "feature_count": 768,
+  "val_accuracy": 0.8926630434782609,
+  "val_macro_f1": 0.8905741312824289,
+  "prediction_seconds": 0.657829200001288
+}

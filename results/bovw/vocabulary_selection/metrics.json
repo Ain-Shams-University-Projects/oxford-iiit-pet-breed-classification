@@ -1,0 +1,29 @@
+[
+  {
+    "vocabulary_size": 100,
+    "classifier": "1-NN",
+    "distance": "euclidean",
+    "histogram_normalisation": "L1",
+    "val_accuracy": 0.08695652173913043,
+    "val_macro_f1": 0.08185508574944317,
+    "prediction_seconds": 0.0701796000066679
+  },
+  {
+    "vocabulary_size": 200,
+    "classifier": "1-NN",
+    "distance": "euclidean",
+    "histogram_normalisation": "L1",
+    "val_accuracy": 0.09375,
+    "val_macro_f1": 0.08894832934639439,
+    "prediction_seconds": 0.7443236999970395
+  },
+  {
+    "vocabulary_size": 500,
+    "classifier": "1-NN",
+    "distance": "euclidean",
+    "histogram_normalisation": "L1",
+    "val_accuracy": 0.07472826086956522,
+    "val_macro_f1": 0.06265352123897992,
+    "prediction_seconds": 0.3914701999965473
+  }
+]

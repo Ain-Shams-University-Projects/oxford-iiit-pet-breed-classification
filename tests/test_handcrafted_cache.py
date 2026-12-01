@@ -4,8 +4,8 @@ import shutil
 import numpy as np
 from PIL import Image
 import pytest
-from src.cache_handcrafted import extract_cache, sha256, write_json
-from src.validate_handcrafted_cache import validate_cache
+from src.method1_handcrafted.cache_handcrafted import extract_cache, sha256, write_json
+from src.method1_handcrafted.validate_handcrafted_cache import validate_cache
 
 
 @pytest.fixture
@@ -14,8 +14,12 @@ def tiny_project(tmp_path):
     for folder in ('src','configs','splits','results','dataset/images','dataset/annotations'):
         (root / folder).mkdir(parents=True)
     # Match the imported code bytes in the fixture provenance chain.
-    for source in (Path(__file__).resolve().parents[1] / 'src').glob('*.py'):
-        shutil.copyfile(source, root / 'src' / source.name)
+    source_root = Path(__file__).resolve().parents[1] / 'src'
+    for source in source_root.rglob('*.py'):
+        relative = source.relative_to(source_root)
+        target = root / 'src' / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
     config = dict(name='baseline_64', size=64, filter='none', contrast='none', normalize=False)
     write_json(root / 'configs/preprocessing.json', [config])
     write_json(root / 'results/data_audit.json', {'fixture': True})
@@ -67,7 +71,7 @@ def test_corruption_is_detected(tiny_project, changed):
         with (root/'dataset/images/Abyssinian_1.jpg').open('ab') as stream:
             stream.write(b'changed')
     elif changed == 'source':
-        with (root/'src/hog_features.py').open('a') as stream:
+        with (root/'src/method1_handcrafted/hog_features.py').open('a') as stream:
             stream.write('\n# changed\n')
     else:
         manifest = json.loads((output/'manifest.json').read_text())
@@ -86,7 +90,7 @@ def test_missing_image_rejected_before_output(tiny_project):
 
 
 def test_failure_keeps_manifest_incomplete(tiny_project, monkeypatch):
-    from src import cache_handcrafted
+    from src.method1_handcrafted import cache_handcrafted
 
     root, output = tiny_project
 

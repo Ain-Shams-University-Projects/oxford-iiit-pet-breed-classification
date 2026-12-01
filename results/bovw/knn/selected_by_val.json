@@ -1,0 +1,10 @@
+{
+  "vocabulary_size": 200,
+  "classifier": "K-NN",
+  "k": 3,
+  "distance": "cosine",
+  "histogram_normalisation": "L1",
+  "val_accuracy": 0.11548913043478261,
+  "val_macro_f1": 0.11410722793275122,
+  "prediction_seconds": 0.23253789999580476
+}

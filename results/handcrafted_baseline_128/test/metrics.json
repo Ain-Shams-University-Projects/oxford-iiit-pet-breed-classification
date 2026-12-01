@@ -1,0 +1,140 @@
+[
+  {
+    "feature_set": "colour",
+    "feature_count": 90,
+    "classifier": "1-NN",
+    "distance": "euclidean",
+    "k": 1,
+    "selection": "fixed project requirement",
+    "prediction_seconds": 0.19358849999844097,
+    "test_accuracy": 0.053147996729354045,
+    "test_macro_f1": 0.0534085811779294
+  },
+  {
+    "feature_set": "colour",
+    "feature_count": 90,
+    "classifier": "K-NN",
+    "distance": "cosine",
+    "k": 3,
+    "selection": "frozen from VAL",
+    "val_accuracy_used_for_selection": 0.12092391304347826,
+    "prediction_seconds": 0.682733300000109,
+    "test_accuracy": 0.053693104388116655,
+    "test_macro_f1": 0.0540996766506094
+  },
+  {
+    "feature_set": "lbp",
+    "feature_count": 170,
+    "classifier": "1-NN",
+    "distance": "euclidean",
+    "k": 1,
+    "selection": "fixed project requirement",
+    "prediction_seconds": 0.4753039000024728,
+    "test_accuracy": 0.06377759607522486,
+    "test_macro_f1": 0.06352292179668946
+  },
+  {
+    "feature_set": "lbp",
+    "feature_count": 170,
+    "classifier": "K-NN",
+    "distance": "euclidean",
+    "k": 3,
+    "selection": "frozen from VAL",
+    "val_accuracy_used_for_selection": 0.10869565217391304,
+    "prediction_seconds": 1.0538755999987188,
+    "test_accuracy": 0.06704824202780049,
+    "test_macro_f1": 0.06645415516141112
+  },
+  {
+    "feature_set": "glcm",
+    "feature_count": 40,
+    "classifier": "1-NN",
+    "distance": "euclidean",
+    "k": 1,
+    "selection": "fixed project requirement",
+    "prediction_seconds": 0.14688100000057602,
+    "test_accuracy": 0.0585990733169801,
+    "test_macro_f1": 0.05869997993237167
+  },
+  {
+    "feature_set": "glcm",
+    "feature_count": 40,
+    "classifier": "K-NN",
+    "distance": "cosine",
+    "k": 3,
+    "selection": "frozen from VAL",
+    "val_accuracy_used_for_selection": 0.08423913043478261,
+    "prediction_seconds": 0.7449233000006643,
+    "test_accuracy": 0.061597165440174434,
+    "test_macro_f1": 0.061516986883616134
+  },
+  {
+    "feature_set": "hog",
+    "feature_count": 8100,
+    "classifier": "1-NN",
+    "distance": "euclidean",
+    "k": 1,
+    "selection": "fixed project requirement",
+    "prediction_seconds": 3.7033587000005355,
+    "test_accuracy": 0.04033796674843282,
+    "test_macro_f1": 0.03756575678550039
+  },
+  {
+    "feature_set": "hog",
+    "feature_count": 8100,
+    "classifier": "K-NN",
+    "distance": "cosine",
+    "k": 3,
+    "selection": "frozen from VAL",
+    "val_accuracy_used_for_selection": 0.10869565217391304,
+    "prediction_seconds": 11.295973600001162,
+    "test_accuracy": 0.07467974925047698,
+    "test_macro_f1": 0.07331997662718014
+  },
+  {
+    "feature_set": "pooled_hog",
+    "feature_count": 576,
+    "classifier": "1-NN",
+    "distance": "euclidean",
+    "k": 1,
+    "selection": "fixed project requirement",
+    "prediction_seconds": 2.2052143000000797,
+    "test_accuracy": 0.06541291905151267,
+    "test_macro_f1": 0.06744017675211961
+  },
+  {
+    "feature_set": "pooled_hog",
+    "feature_count": 576,
+    "classifier": "K-NN",
+    "distance": "cosine",
+    "k": 3,
+    "selection": "frozen from VAL",
+    "val_accuracy_used_for_selection": 0.11548913043478261,
+    "prediction_seconds": 2.15051719999974,
+    "test_accuracy": 0.07304442627418915,
+    "test_macro_f1": 0.0733887413404799
+  },
+  {
+    "feature_set": "all_handcrafted",
+    "feature_count": 8976,
+    "classifier": "1-NN",
+    "distance": "euclidean",
+    "k": 1,
+    "selection": "fixed project requirement",
+    "prediction_seconds": 7.198340900002222,
+    "test_accuracy": 0.05233033524121014,
+    "test_macro_f1": 0.050195633738073626
+  },
+  {
+    "feature_set": "all_handcrafted",
+    "feature_count": 8976,
+    "classifier": "K-NN",
+    "distance": "cosine",
+    "k": 3,
+    "selection": "frozen from VAL",
+    "val_accuracy_used_for_selection": 0.12771739130434784,
+    "prediction_seconds": 11.477055100000143,
+    "test_accuracy": 0.07931316434995912,
+    "test_macro_f1": 0.07820703734527151
+  }
+]

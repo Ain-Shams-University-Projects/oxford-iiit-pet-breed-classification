@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from src.colour_features import (
+from src.method1_handcrafted.colour_features import (
     COLOUR_DIM,
     channel_moments,
     colour_feature_names,

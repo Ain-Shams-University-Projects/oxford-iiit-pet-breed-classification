@@ -1,0 +1,28 @@
+{
+  "split": "train",
+  "image_count": 2944,
+  "vocabulary_sizes": [
+    100,
+    200,
+    500
+  ],
+  "matrix_shapes": {
+    "100": [
+      2944,
+      100
+    ],
+    "200": [
+      2944,
+      200
+    ],
+    "500": [
+      2944,
+      500
+    ]
+  },
+  "histogram_normalisation": "L1",
+  "assignment": "nearest visual word by squared Euclidean distance",
+  "total_image_descriptors": 922481,
+  "images_without_descriptors": 0,
+  "elapsed_seconds": 54.73866209999687
+}

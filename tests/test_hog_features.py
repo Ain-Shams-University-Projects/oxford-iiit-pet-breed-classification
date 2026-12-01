@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from src.hog_features import (
+from src.method1_handcrafted.hog_features import (
     assemble_hog_blocks,
     hog_blocks,
     hog_features,

@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "feature_set": "all_handcrafted",
+  "started_utc": "2026-12-01T16:43:49.359723+00:00",
+  "project_root": "C:\\Users\\youss\\Downloads\\vision project\\oxford-iiit-pet-breed-classification-main\\oxford-iiit-pet-breed-classification-main",
+  "configuration": {
+    "name": "baseline_64",
+    "size": 64,
+    "filter": "none",
+    "contrast": "none",
+    "normalize": false
+  },
+  "dtype": "float64",
+  "shapes": {
+    "train": [
+      2944,
+      2640
+    ],
+    "val": [
+      736,
+      2640
+    ],
+    "test": [
+      3669,
+      2640
+    ]
+  },
+  "input_files_sha256": {
+    "configs/preprocessing.json": "aa526bc16e01545bc7dc298c3ee0468b38ed1a7e982bdc1b2fe9ef8a0abf7f36",
+    "requirements-s9-frozen.txt": "6fdccb06d059d44c186e0cef43ca365d4807002d563fcaa11b62211591d9211d",
+    "requirements-s9.txt": "20a5e2f4a6cb808a817335270056ba03c43b1bbefd284b3e287e8bf9b011c89a",
+    "results/data_audit.json": "e0913ad3afbc51222a24099ceb05d0a67fe80390359b019e8670e5c57167a73e",
+    "splits/split_manifest.json": "f2997ac6ae958b7da1a34028bef47506b98c6646cb07ef7c6309671e4fc84f21",
+    "splits/test_ids.json": "3d332176fd81b61b5998168c70f971411cd18ef285803d2ee976e2848be5020e",
+    "splits/test_indices.npy": "f745792ffd2896bb588345d6261ff62f0a7c7ac2721533ba61d691e59d5a162a",
+    "splits/test_labels.npy": "c6d49cec50423e6b0b699740c933ae50563da4c3cafe4daed53dec0c912627db",
+    "splits/train_ids.json": "47ea4b2481864338101eac203767d1858a7d4e62869bb61c2bc7d342e0e9ca9a",
+    "splits/train_indices.npy": "5daa5ba6654d37839e040f789d49faae04deedb57b4fc64ded4ad3a2435501a2",
+    "splits/train_labels.npy": "4605cdd740e116c62f265d63ba1807614aa3e1432408a18a607aaba018f89b21",
+    "splits/val_ids.json": "73f3ebf01f20b81f406e81c5ccd265aaafe48365be032e45a6f23bfa31a3c3ee",
+    "splits/val_indices.npy": "a446e48b488093680d7f31578587282c14f3ce82ba88b5bf570f46c4304f59c8",
+    "splits/val_labels.npy": "6d1f8683a52a89d8cf07622b90919fa3cbad8e03f9ebbd87ec0d9d13a1383392",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/audit_dataset.py": "5d49435ecaba3e98acad0adb588779a321d5deed206a98af99fa5f8d606272d4",
+    "src/benchmark_transformer_batch.py": "fa790b72ca3b22fdff93da2a062e055daac6c0aeb63543d7c31b21624b497931",
+    "src/cache_handcrafted.py": "a9d24cd2f6430788cdca132e3523442b2555431fa5753e86c08b227b04cde624",
+    "src/cache_transformer.py": "009debf3dab39b05f9b467ea005c503d152e81d4b35a4d6472f1a1c857f9e2f1",
+    "src/colour_dictionary.py": "bc6495e8508f16dc39125eb52903272880271f1219f0a8fc7c22e61914ad9908",
+    "src/colour_features.py": "df854cdcdfd71c82db532d1cfc87e45127ca27d4fc59a9be10f2dc22578e3551",
+    "src/contrast.py": "e01d80c8ad1163bb74b8c3afc8f5fbaf8690353b0f3ef6aa81ec1de2e3fd0133",
+    "src/data_io.py": "27ec189bdce67a10a2af47651ee8eb9ca8cd52285c5a41efd0a6b97a8b67d0aa",
+    "src/evaluate_handcrafted_1nn.py": "88b9db49c91159c7f8b4a8ce53a1ea952e2b23ffc038431fd56b9533a57baec9",
+    "src/evaluate_handcrafted_64.py": "cc3f8887c2b08e9f86329a5aed62961f7f89b8c2eb4f68808fa20bd727435e88",
+    "src/evaluate_handcrafted_knn.py": "867e51f0c44f6de513d55b2863bd049d42191e32fb68e2c685b56f96a0fc7750",
+    "src/evaluate_handcrafted_test.py": "397d6db0c764a5da3fb11bb4fe3c2d232896efdbc46bb6ac29f8a466d8dda649",
+    "src/evaluate_preprocessing_ablation.py": "7a3693abdb46067926b19a5ed0035e045efe8e0dd9666c6e1f96be3e0cfaab83",
+    "src/evaluate_transformer_1nn.py": "490df0427b32e8f966d935f4f971476ff6f1292a06001ef4198bdc75197c1e49",
+    "src/filters.py": "b06a88e0eff8cfd91a47df060197e8c34782d8452bc24c7c2286a1e808736d1b",
+    "src/glcm_dictionary.py": "5fc7b78c3dd294789dfd5b4a1b18c87e4c109fc4b9e1bb767369dd4bffecadc0",
+    "src/glcm_features.py": "851a1810412e87acb15f41f03efa5f67f59f78849de28404b27bc81a34db10b2",
+    "src/grayscale.py": "a7e3aa89ad23f70cce88e8c8e0d581b0e62ac72c8ba09a1421a2d4107d5dbc9e",
+    "src/handcrafted_dictionary.py": "4e4dd6833782b33c5a0580ce939d29d0960bda519a10a5c27e3306c7cca21abf",
+    "src/handcrafted_features.py": "76d94d3e258e14b1c336cb3c219bba9ca62475b3ec077855c40752036c68d018",
+    "src/hog_cells.py": "0e64e6f09760e0f376b2da604e7529e8f993b63a5144bd4481b7a2ac61de3d57",
+    "src/hog_dictionary.py": "6b51221eca453b3380117bfc61dbd051b55376766422e2b4a4f1f5cb40917b6a",
+    "src/hog_features.py": "042e3727bbf702e331a6540c2f98d60004edc9fb2a94cb0cf9b86816a375d9cc",
+    "src/lbp_dictionary.py": "94361e1fe21b7440a349f7a89f23bff2b8c8e77151a81417923fb88998b79405",
+    "src/lbp_features.py": "f4248def41a9354a89e535aaa5e3c6f2c2c6e9cf1a8db831fc42748771094ba8",
+    "src/make_splits.py": "8722478da78abee662378259cb5ebe9a805aeedbd6cdf3f9dde7418e2dcaef3b",
+    "src/nearest_neighbors.py": "ba6212521b7cea91868b0033d30bdc575459ed6abc6a376b080f1e3b1765b82c",
+    "src/preprocessing.py": "f1950ca72f6a6e517ed3cad6c1f702e1f8889d0f5fffca43938070ac993016a1",
+    "src/preview_colour.py": "c48652af9894607f289c3951fb3e2894e82db63de170207fe130c106f85bd272",
+    "src/preview_glcm.py": "aa8ddde35b8d6807ca1d09c385e800f473c017edefd364ff4aaeb31b2a240cff",
+    "src/preview_hog.py": "ffec35ca1fe47656c148841ea9cbb8314c949e06b1d492a6d462e057afea2ba1",
+    "src/preview_lbp.py": "84f065d407573b5eda435fa5b9fe80d1da2898056200648ddbd974686e47cfcd",
+    "src/preview_pipeline.py": "59839f4e224f1333fa1ee90093c6d1825909676156bfe89a6ab9ab42021c04bb",
+    "src/preview_preprocessing.py": "0879b40598d179d3d976697065d8b3384d5b00154af91bb39bc2f01d6535c668",
+    "src/preview_transformer.py": "79b1ea122766bb8a15c9e6e9d12bb9c3cd480cd36f88de7a31f21d5beefaaa3b",
+    "src/preview_transformer_split.py": "b2a3d46602c2e60ebf5fd1517c9b91906681b739519a6b50f65b3c022d06bcd8",
+    "src/resizing.py": "f012db8e9474e4960bfb9358c8f7a6cb84f07c104384b26ab3ce58e40aff4cb2",
+    "src/save_transformer_dictionary.py": "19407f3bd601f3f8c2d45d8c6d9f3138ffece41dfbfb9834ddb5950e7cb0e380",
+    "src/summarize_preprocessing.py": "56edf20cd47cdae5b10a7709d64aa4a0ee5d420f7cf7d3846f21b8f9058d242a",
+    "src/texture_dictionary.py": "a8ad7623a0530908c23f6f185c1d338f148507c405518e9df30839c39e1c3ea6",
+    "src/texture_features.py": "40345961179e6671f9a480a1006bc610c92e2e9f52ffe5862cb58244c0aee131",
+    "src/transformer_dictionary.py": "44fa6947ec89b0cd354486ea4ba90cbde11f6dca1dfc7f16cdbb21cc12e2b698",
+    "src/transformer_features.py": "4509c1f6b3140f1a2309ecb4688e68ed056bf2b75ce6ba58ef10d1219f6db4d9",
+    "src/validate_handcrafted_cache.py": "d9e8789d50447ce975b7e071c052eb84e6316b69eaf8c6ff33298e917ec67eaa",
+    "src/validate_transformer_cache.py": "997bbad2c99e7c7aee0473b223c57da1b7a6e56b58a582f76a37ab703db38e2c"
+  },
+  "component_column_ranges": {
+    "colour": [
+      0,
+      90
+    ],
+    "lbp": [
+      90,
+      260
+    ],
+    "glcm": [
+      260,
+      300
+    ],
+    "hog": [
+      300,
+      2064
+    ],
+    "pooled_hog": [
+      2064,
+      2640
+    ]
+  },
+  "fit_policy": "No learned fitting or selection. TEST is used only for deterministic extraction.",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "executable": "C:\\Users\\youss\\Downloads\\vision project\\.venv-transformer\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "Pillow": "13.0.0",
+      "opencv-python": "5.1.0.95",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "pytest": "9.2.0"
+    }
+  },
+  "timing_policy": "Serial image loop, CPU, perf_counter seconds, no explicit warmup; libraries may thread. I/O and preprocessing separate. Component times exclude hashing and saving. Pooled aggregation reuses HOG blocks; standalone pooled time = hog_s + pooled_incremental_s.",
+  "artifact_sha256": {
+    "cost_summary.csv": "ff291258ad3fad56a9f1f35356d5e232567d16dec980248bcf47acb927b27f8c",
+    "dictionary.json": "6e8ac163a28aea572c7dbc3b08bd74fdc1917b89639fd6655cd7817c0d0e3ff1",
+    "frozen_split_manifest.json": "f2997ac6ae958b7da1a34028bef47506b98c6646cb07ef7c6309671e4fc84f21",
+    "preprocessing_configurations.json": "aa526bc16e01545bc7dc298c3ee0468b38ed1a7e982bdc1b2fe9ef8a0abf7f36",
+    "test_handcrafted.npy": "7a6eaa32f501a29e9a7972eb13dc3ed20d4d59b4a7380a74f83b2b1f58490f01",
+    "test_ids.json": "3d332176fd81b61b5998168c70f971411cd18ef285803d2ee976e2848be5020e",
+    "test_indices.npy": "f745792ffd2896bb588345d6261ff62f0a7c7ac2721533ba61d691e59d5a162a",
+    "test_labels.npy": "c6d49cec50423e6b0b699740c933ae50563da4c3cafe4daed53dec0c912627db",
+    "timings.csv": "8947e4a06be75f13a7f9bac09c77ff06ba09d06767dccc63301dc211157e143f",
+    "train_handcrafted.npy": "fe05fee1896d7832dfdad06e42bec81ed2d67e4640d3246fef8c0cc68b19683a",
+    "train_ids.json": "47ea4b2481864338101eac203767d1858a7d4e62869bb61c2bc7d342e0e9ca9a",
+    "train_indices.npy": "5daa5ba6654d37839e040f789d49faae04deedb57b4fc64ded4ad3a2435501a2",
+    "train_labels.npy": "4605cdd740e116c62f265d63ba1807614aa3e1432408a18a607aaba018f89b21",
+    "val_handcrafted.npy": "578fb0ce32a9fad1206f1083ab006a56c64d6b8ea8578f91184ce2408d202150",
+    "val_ids.json": "73f3ebf01f20b81f406e81c5ccd265aaafe48365be032e45a6f23bfa31a3c3ee",
+    "val_indices.npy": "a446e48b488093680d7f31578587282c14f3ce82ba88b5bf570f46c4304f59c8",
+    "val_labels.npy": "6d1f8683a52a89d8cf07622b90919fa3cbad8e03f9ebbd87ec0d9d13a1383392"
+  },
+  "finished_utc": "2026-12-01T16:45:05.518796+00:00"
+}

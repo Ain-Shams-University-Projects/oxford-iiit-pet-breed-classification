@@ -5,8 +5,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from src.audit_dataset import read_list
-from src.make_splits import split_trainval
+from src.common.audit_dataset import read_list
+from src.common.make_splits import split_trainval
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]

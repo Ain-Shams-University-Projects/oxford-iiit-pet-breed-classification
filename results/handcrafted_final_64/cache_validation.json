@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "scope": "Full integrity/identity/input-image checks; first/middle/last feature rows recomputed per split",
+  "cache_manifest_sha256": "8fb8ce5c3852425bbb66f51981be402efe48574b129a227f61c43a945d0b75b6",
+  "splits": {
+    "train": {
+      "shape": [
+        2944,
+        2640
+      ],
+      "dtype": "float64",
+      "all_finite": true,
+      "frozen_identities_match": true,
+      "all_image_hashes_match": true,
+      "recomputed_rows": [
+        0,
+        1472,
+        2943
+      ],
+      "rtol": 1e-12,
+      "atol": 1e-12
+    },
+    "val": {
+      "shape": [
+        736,
+        2640
+      ],
+      "dtype": "float64",
+      "all_finite": true,
+      "frozen_identities_match": true,
+      "all_image_hashes_match": true,
+      "recomputed_rows": [
+        0,
+        368,
+        735
+      ],
+      "rtol": 1e-12,
+      "atol": 1e-12
+    },
+    "test": {
+      "shape": [
+        3669,
+        2640
+      ],
+      "dtype": "float64",
+      "all_finite": true,
+      "frozen_identities_match": true,
+      "all_image_hashes_match": true,
+      "recomputed_rows": [
+        0,
+        1834,
+        3668
+      ],
+      "rtol": 1e-12,
+      "atol": 1e-12
+    }
+  }
+}

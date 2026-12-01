@@ -1,0 +1,44 @@
+[
+  {
+    "feature_set": "colour",
+    "feature_count": 90,
+    "val_accuracy": 0.11005434782608696,
+    "val_macro_f1": 0.10821137392339944,
+    "prediction_seconds": 0.0907550000010815
+  },
+  {
+    "feature_set": "lbp",
+    "feature_count": 170,
+    "val_accuracy": 0.10054347826086957,
+    "val_macro_f1": 0.10023992246946825,
+    "prediction_seconds": 0.09789069999897038
+  },
+  {
+    "feature_set": "glcm",
+    "feature_count": 40,
+    "val_accuracy": 0.07472826086956522,
+    "val_macro_f1": 0.07391815167973521,
+    "prediction_seconds": 0.03433040000163601
+  },
+  {
+    "feature_set": "hog",
+    "feature_count": 1764,
+    "val_accuracy": 0.09646739130434782,
+    "val_macro_f1": 0.09011504585519366,
+    "prediction_seconds": 1.511331000001519
+  },
+  {
+    "feature_set": "pooled_hog",
+    "feature_count": 576,
+    "val_accuracy": 0.10326086956521739,
+    "val_macro_f1": 0.09836172599169442,
+    "prediction_seconds": 1.057786400000623
+  },
+  {
+    "feature_set": "all_handcrafted",
+    "feature_count": 2640,
+    "val_accuracy": 0.12228260869565218,
+    "val_macro_f1": 0.11606123209167953,
+    "prediction_seconds": 3.3838900000009744
+  }
+]

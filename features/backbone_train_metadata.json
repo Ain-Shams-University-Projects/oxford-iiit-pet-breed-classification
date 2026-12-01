@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "split": "train",
+  "sample_count": 2944,
+  "feature_count": 768,
+  "matrix_shape": [
+    2944,
+    768
+  ],
+  "matrix_dtype": "float32",
+  "label_dtype": "int64",
+  "network": "torchvision.swin_t",
+  "weights": "Swin_T_Weights.IMAGENET1K_V1",
+  "frozen": true,
+  "classification_head": "removed",
+  "training": false,
+  "fine_tuning": false,
+  "input_size": [
+    224,
+    224
+  ],
+  "input_layout": "NCHW",
+  "imagenet_mean": [
+    0.48500001430511475,
+    0.4560000002384186,
+    0.4059999883174896
+  ],
+  "imagenet_std": [
+    0.2290000021457672,
+    0.2240000069141388,
+    0.22499999403953552
+  ],
+  "batch_size": 16,
+  "device": "cpu",
+  "elapsed_seconds": 284.24102159999893,
+  "seconds_per_image": 0.09654926005434747,
+  "torch_version": "2.15.0+cpu",
+  "torchvision_version": "0.29.2+cpu",
+  "files": {
+    "features": "features\\backbone_train.npy",
+    "labels": "features\\backbone_train_labels.npy",
+    "ids": "features\\backbone_train_ids.json"
+  }
+}

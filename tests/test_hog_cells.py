@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from src.hog_cells import (
+from src.method1_handcrafted.hog_cells import (
     image_gradients,
     gradient_magnitude_orientation,
     hog_cell_histograms,

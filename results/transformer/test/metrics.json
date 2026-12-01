@@ -1,0 +1,13 @@
+{
+  "model": "torchvision.swin_t",
+  "weights": "Swin_T_Weights.IMAGENET1K_V1",
+  "feature_count": 768,
+  "classifier": "K-NN",
+  "k": 3,
+  "distance": "cosine",
+  "selection": "frozen from VAL",
+  "val_accuracy_used_for_selection": 0.904891304347826,
+  "test_accuracy": 0.9013355137639684,
+  "test_macro_f1": 0.8993445608052919,
+  "prediction_seconds": 1.4420534999953816
+}

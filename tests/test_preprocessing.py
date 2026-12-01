@@ -4,8 +4,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from src import preprocessing as pp
-from src.resizing import resize_image
+from src.preprocessing import pipeline as pp
+from src.preprocessing.resizing import resize_image
 
 
 ROOT = Path(__file__).resolve().parents[1]

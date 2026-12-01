@@ -1,0 +1,16 @@
+{
+  "method": "Bag of Visual Words",
+  "local_descriptor": "OpenCV SIFT",
+  "image_size": 224,
+  "maximum_vocabulary_descriptors_per_train_image": 200,
+  "vocabulary_size": 200,
+  "histogram_normalisation": "L1",
+  "classifier": "K-NN",
+  "distance": "cosine",
+  "k": 3,
+  "selection": "frozen from VAL",
+  "val_accuracy_used_for_selection": 0.11548913043478261,
+  "test_accuracy": 0.0686835650040883,
+  "test_macro_f1": 0.06649132526892668,
+  "prediction_seconds": 1.6267511999976705
+}

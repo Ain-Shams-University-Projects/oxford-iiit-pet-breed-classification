@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "configuration": {
+    "name": "baseline_96",
+    "size": 96,
+    "filter": "none",
+    "contrast": "none",
+    "normalize": false
+  },
+  "descriptor": "all_handcrafted",
+  "classifier": "1-NN",
+  "distance": "standardized_euclidean",
+  "standardizer_fit_split": "train",
+  "selection_split": "val",
+  "train_shape": [
+    2944,
+    5232
+  ],
+  "val_shape": [
+    736,
+    5232
+  ],
+  "feature_count": 5232,
+  "val_accuracy": 0.09510869565217392,
+  "val_macro_f1": 0.09334459541857067,
+  "extraction_seconds": {
+    "train": 40.113637300000846,
+    "val": 10.265780399997311
+  },
+  "prediction_seconds": 1.6381614000019908
+}

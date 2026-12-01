@@ -1,12 +1,12 @@
 import json
 import numpy as np
 import pytest
-from src.handcrafted_dictionary import handcrafted_feature_dictionary
-from src.handcrafted_features import handcrafted_features, handcrafted_feature_names, handcrafted_feature_slices
-from src.colour_dictionary import colour_feature_dictionary
-from src.lbp_dictionary import lbp_feature_dictionary
-from src.glcm_dictionary import glcm_feature_dictionary
-from src.hog_dictionary import hog_feature_dictionary
+from src.method1_handcrafted.handcrafted_dictionary import handcrafted_feature_dictionary
+from src.method1_handcrafted.handcrafted_features import handcrafted_features, handcrafted_feature_names, handcrafted_feature_slices
+from src.method1_handcrafted.colour_dictionary import colour_feature_dictionary
+from src.method1_handcrafted.lbp_dictionary import lbp_feature_dictionary
+from src.method1_handcrafted.glcm_dictionary import glcm_feature_dictionary
+from src.method1_handcrafted.hog_dictionary import hog_feature_dictionary
 
 
 @pytest.mark.parametrize('size, dimension', [(64,2640), (96,5232), (128,8976)])

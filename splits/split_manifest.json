@@ -4,8 +4,7 @@
   "val_fraction_of_trainval": 0.2,
   "index_convention": "Zero-based row positions in the specified official list",
   "row_order": "Ascending official-list index within each saved split",
-  "dataset_root": "D:\\Fall2026\\Vision\\Project\\Dataset\\oxford-iiit-pet",
-  "audit_sha256": "e0913ad3afbc51222a24099ceb05d0a67fe80390359b019e8670e5c57167a73e",
+"dataset_root": "C:\\Users\\youss\\Downloads\\vision project\\oxford-iiit-pet-breed-classification-main\\oxford-iiit-pet-breed-classification-main\\data",  "audit_sha256": "e0913ad3afbc51222a24099ceb05d0a67fe80390359b019e8670e5c57167a73e",
   "annotation_sha256": {
     "list.txt": "6a54ab256e22f7a33c6f17a7669e58ea5f6f9c7a080ec2622c205aefd4b354da",
     "trainval.txt": "408f3f609481b939c94634169e6413414b733a3faeba440cbdcc5c02142eebdc",

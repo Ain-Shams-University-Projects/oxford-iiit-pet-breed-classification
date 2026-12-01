@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from src.glcm_features import (
+from src.method1_handcrafted.glcm_features import (
     GLCM_DIM,
     GLCM_OFFSETS,
     glcm_feature_names,

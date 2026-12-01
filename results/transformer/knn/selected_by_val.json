@@ -1,0 +1,11 @@
+{
+  "feature_set": "swin_t_embedding",
+  "feature_count": 768,
+  "classifier": "K-NN",
+  "k": 3,
+  "distance": "cosine",
+  "scaling": "TRAIN population mean/std",
+  "val_accuracy": 0.904891304347826,
+  "val_macro_f1": 0.9038986428241537,
+  "prediction_seconds": 0.4328961999999592
+}

@@ -1,0 +1,9 @@
+{
+  "vocabulary_size": 200,
+  "classifier": "1-NN",
+  "distance": "euclidean",
+  "histogram_normalisation": "L1",
+  "val_accuracy": 0.09375,
+  "val_macro_f1": 0.08894832934639439,
+  "prediction_seconds": 0.7443236999970395
+}

@@ -3,29 +3,29 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from src.colour_features import (
+from src.method1_handcrafted.colour_features import (
     colour_feature_names,
     colour_features,
 )
-from src.glcm_features import (
+from src.method1_handcrafted.glcm_features import (
     glcm_feature_names,
     glcm_features,
 )
-from src.handcrafted_features import (
+from src.method1_handcrafted.handcrafted_features import (
     handcrafted_feature_names,
     handcrafted_feature_slices,
     handcrafted_features,
 )
-from src.hog_dictionary import hog_feature_names
-from src.hog_features import (
+from src.method1_handcrafted.hog_dictionary import hog_feature_names
+from src.method1_handcrafted.hog_features import (
     hog_features,
     pooled_hog_features,
 )
-from src.lbp_features import (
+from src.method1_handcrafted.lbp_features import (
     lbp_feature_names,
     lbp_features,
 )
-from src.preprocessing import (
+from src.preprocessing.pipeline import (
     load_experiments,
     preprocess_image,
 )

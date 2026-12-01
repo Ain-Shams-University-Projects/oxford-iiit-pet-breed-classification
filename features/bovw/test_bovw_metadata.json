@@ -1,0 +1,11 @@
+{
+  "split": "test",
+  "vocabulary_size": 200,
+  "matrix_shape": [
+    3669,
+    200
+  ],
+  "histogram_normalisation": "L1",
+  "images_without_descriptors": 0,
+  "elapsed_seconds": 48.587544199996046
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "feature_set": "colour",
+    "start_column": 0,
+    "stop_column": 90,
+    "feature_count": 90,
+    "classifier": "1-NN",
+    "distance": "standardized_euclidean",
+    "val_accuracy": 0.11277173913043478,
+    "val_macro_f1": 0.10880757868750425,
+    "prediction_seconds": 0.09853220000150031
+  },
+  {
+    "feature_set": "lbp",
+    "start_column": 90,
+    "stop_column": 260,
+    "feature_count": 170,
+    "classifier": "1-NN",
+    "distance": "standardized_euclidean",
+    "val_accuracy": 0.10597826086956522,
+    "val_macro_f1": 0.10455313487343472,
+    "prediction_seconds": 0.18273459999909392
+  },
+  {
+    "feature_set": "glcm",
+    "start_column": 260,
+    "stop_column": 300,
+    "feature_count": 40,
+    "classifier": "1-NN",
+    "distance": "standardized_euclidean",
+    "val_accuracy": 0.07744565217391304,
+    "val_macro_f1": 0.07611301726781071,
+    "prediction_seconds": 0.03357930000129272
+  },
+  {
+    "feature_set": "hog",
+    "start_column": 300,
+    "stop_column": 8400,
+    "feature_count": 8100,
+    "classifier": "1-NN",
+    "distance": "standardized_euclidean",
+    "val_accuracy": 0.06521739130434782,
+    "val_macro_f1": 0.06735471744109861,
+    "prediction_seconds": 4.866199399999459
+  },
+  {
+    "feature_set": "pooled_hog",
+    "start_column": 8400,
+    "stop_column": 8976,
+    "feature_count": 576,
+    "classifier": "1-NN",
+    "distance": "standardized_euclidean",
+    "val_accuracy": 0.10326086956521739,
+    "val_macro_f1": 0.10125579121296563,
+    "prediction_seconds": 0.09638310000082129
+  },
+  {
+    "feature_set": "all_handcrafted",
+    "start_column": 0,
+    "stop_column": 8976,
+    "feature_count": 8976,
+    "classifier": "1-NN",
+    "distance": "standardized_euclidean",
+    "val_accuracy": 0.08695652173913043,
+    "val_macro_f1": 0.08716708069101843,
+    "prediction_seconds": 4.182422299996688
+  }
+]

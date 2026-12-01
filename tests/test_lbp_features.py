@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from src.grayscale import grayscale_image
-from src.lbp_features import (
+from src.method1_handcrafted.grayscale import grayscale_image
+from src.method1_handcrafted.lbp_features import (
     LBP_DIM,
     UNIFORM_LOOKUP,
     _bilinear_sample,

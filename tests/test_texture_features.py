@@ -5,7 +5,7 @@ from src.glcm_features import glcm_feature_names, glcm_features
 from src.lbp_features import lbp_feature_names, lbp_features
 from src.texture_dictionary import texture_feature_dictionary
 from src.texture_features import (
-    TEXTURE_DIM, texture_feature_names, texture_features,
+    TEXTURE_DIM, texture_feature_names, texture_features, 
 )
 
 

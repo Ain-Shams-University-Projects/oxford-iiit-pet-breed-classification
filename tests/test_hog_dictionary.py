@@ -3,11 +3,11 @@ import json
 import numpy as np
 import pytest
 
-from src.hog_dictionary import (
+from src.method1_handcrafted.hog_dictionary import (
     hog_feature_dictionary,
     hog_feature_names,
 )
-from src.hog_features import (
+from src.method1_handcrafted.hog_features import (
     hog_blocks,
     hog_features,
     pooled_hog_features,
