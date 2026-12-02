@@ -8,6 +8,8 @@ from src.common.metrics import (
     macro_f1_score,
 )
 from src.common.nearest_neighbors import (
+    apply_standardizer,
+    fit_standardizer,
     predict_1nn_euclidean,
 )
 
@@ -99,13 +101,27 @@ def main():
         print("TRAIN:", train.shape)
         print("VAL:", val.shape)
         print("L1 normalisation: passed")
+        mean, std = fit_standardizer(
+            train
+        )
 
+        standardized_train = apply_standardizer(
+            train,
+            mean,
+            std,
+        )
+
+        standardized_val = apply_standardizer(
+            val,
+            mean,
+            std,
+        ) 
         started = perf_counter()
 
         predictions = predict_1nn_euclidean(
-            train,
+            standardized_train,
             train_labels,
-            val,
+            standardized_val,
             query_batch_size=64,
         )
 
@@ -127,6 +143,7 @@ def main():
             "classifier": "1-NN",
             "distance": "euclidean",
             "histogram_normalisation": "L1",
+            "scaling": "TRAIN population mean/std",
             "val_accuracy": accuracy,
             "val_macro_f1": macro_f1,
             "prediction_seconds": elapsed,
@@ -149,6 +166,8 @@ def main():
             "VAL macro-F1:",
             round(macro_f1, 4),
         )
+        del standardized_train
+        del standardized_val
 
     best = max(
         results,

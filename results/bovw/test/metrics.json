@@ -7,10 +7,11 @@
   "histogram_normalisation": "L1",
   "classifier": "K-NN",
   "distance": "cosine",
-  "k": 3,
+  "k": 15,
   "selection": "frozen from VAL",
-  "val_accuracy_used_for_selection": 0.11548913043478261,
-  "test_accuracy": 0.0686835650040883,
-  "test_macro_f1": 0.06649132526892668,
-  "prediction_seconds": 1.6267511999976705
+  "val_accuracy_used_for_selection": 0.11820652173913043,
+  "test_accuracy": 0.09566639411283728,
+  "test_macro_f1": 0.08855790492080176,
+  "prediction_seconds": 1.5736002000048757,
+  "scaling": "TRAIN population mean/std"
 }

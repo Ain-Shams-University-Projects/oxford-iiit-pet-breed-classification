@@ -3,7 +3,8 @@
   "classifier": "1-NN",
   "distance": "euclidean",
   "histogram_normalisation": "L1",
-  "val_accuracy": 0.09375,
-  "val_macro_f1": 0.08894832934639439,
-  "prediction_seconds": 0.7443236999970395
+  "scaling": "TRAIN population mean/std",
+  "val_accuracy": 0.08559782608695653,
+  "val_macro_f1": 0.0785447046140662,
+  "prediction_seconds": 0.0379248999961419
 }

@@ -5,9 +5,10 @@
     "k": 3,
     "distance": "euclidean",
     "histogram_normalisation": "L1",
-    "val_accuracy": 0.09103260869565218,
-    "val_macro_f1": 0.08571798028667717,
-    "prediction_seconds": 0.2837962999983574
+    "val_accuracy": 0.08423913043478261,
+    "val_macro_f1": 0.07582660651200136,
+    "prediction_seconds": 0.3115690000122413,
+    "scaling": "TRAIN population mean/std"
   },
   {
     "vocabulary_size": 200,
@@ -15,9 +16,10 @@
     "k": 5,
     "distance": "euclidean",
     "histogram_normalisation": "L1",
-    "val_accuracy": 0.08831521739130435,
-    "val_macro_f1": 0.08073462001800999,
-    "prediction_seconds": 0.512549899998703
+    "val_accuracy": 0.08559782608695653,
+    "val_macro_f1": 0.07509573251357601,
+    "prediction_seconds": 0.33358469999802765,
+    "scaling": "TRAIN population mean/std"
   },
   {
     "vocabulary_size": 200,
@@ -25,9 +27,10 @@
     "k": 9,
     "distance": "euclidean",
     "histogram_normalisation": "L1",
-    "val_accuracy": 0.08559782608695653,
-    "val_macro_f1": 0.07665979152600648,
-    "prediction_seconds": 0.27819799999997485
+    "val_accuracy": 0.08152173913043478,
+    "val_macro_f1": 0.06799775814803782,
+    "prediction_seconds": 0.4730579999886686,
+    "scaling": "TRAIN population mean/std"
   },
   {
     "vocabulary_size": 200,
@@ -35,9 +38,10 @@
     "k": 15,
     "distance": "euclidean",
     "histogram_normalisation": "L1",
-    "val_accuracy": 0.07608695652173914,
-    "val_macro_f1": 0.06286315197274618,
-    "prediction_seconds": 0.30227309999463614
+    "val_accuracy": 0.08152173913043478,
+    "val_macro_f1": 0.06551589457098689,
+    "prediction_seconds": 0.19972200000484008,
+    "scaling": "TRAIN population mean/std"
   },
   {
     "vocabulary_size": 200,
@@ -45,9 +49,10 @@
     "k": 3,
     "distance": "cosine",
     "histogram_normalisation": "L1",
-    "val_accuracy": 0.11548913043478261,
-    "val_macro_f1": 0.11410722793275122,
-    "prediction_seconds": 0.23253789999580476
+    "val_accuracy": 0.10190217391304347,
+    "val_macro_f1": 0.10211793886874902,
+    "prediction_seconds": 0.2156022999988636,
+    "scaling": "TRAIN population mean/std"
   },
   {
     "vocabulary_size": 200,
@@ -55,9 +60,10 @@
     "k": 5,
     "distance": "cosine",
     "histogram_normalisation": "L1",
-    "val_accuracy": 0.10326086956521739,
-    "val_macro_f1": 0.10201378501424228,
-    "prediction_seconds": 0.2764876000001095
+    "val_accuracy": 0.08967391304347826,
+    "val_macro_f1": 0.08781790810701369,
+    "prediction_seconds": 0.2786764000047697,
+    "scaling": "TRAIN population mean/std"
   },
   {
     "vocabulary_size": 200,
@@ -65,9 +71,10 @@
     "k": 9,
     "distance": "cosine",
     "histogram_normalisation": "L1",
-    "val_accuracy": 0.10869565217391304,
-    "val_macro_f1": 0.10054055060183288,
-    "prediction_seconds": 0.18777869999757968
+    "val_accuracy": 0.11684782608695653,
+    "val_macro_f1": 0.1139231294335024,
+    "prediction_seconds": 0.24563109999871813,
+    "scaling": "TRAIN population mean/std"
   },
   {
     "vocabulary_size": 200,
@@ -75,8 +82,9 @@
     "k": 15,
     "distance": "cosine",
     "histogram_normalisation": "L1",
-    "val_accuracy": 0.10461956521739131,
-    "val_macro_f1": 0.09482545420889973,
-    "prediction_seconds": 0.17507530000148108
+    "val_accuracy": 0.11820652173913043,
+    "val_macro_f1": 0.11405478714957122,
+    "prediction_seconds": 0.21312810000381432,
+    "scaling": "TRAIN population mean/std"
   }
 ]

@@ -1,0 +1,101 @@
+[
+  {
+    "feature_set": "ALL",
+    "feature_count": 3608,
+    "classifier": "1-NN",
+    "k": 1,
+    "distance": "euclidean",
+    "scaling": "TRAIN population mean/std",
+    "val_accuracy": 0.6752717391304348,
+    "val_macro_f1": 0.6682210470218991,
+    "prediction_seconds": 2.1511251000047196
+  },
+  {
+    "feature_set": "ALL",
+    "feature_count": 3608,
+    "classifier": "K-NN",
+    "k": 3,
+    "distance": "euclidean",
+    "scaling": "TRAIN population mean/std",
+    "val_accuracy": 0.6929347826086957,
+    "val_macro_f1": 0.684442118756912,
+    "prediction_seconds": 1.3934614000027068
+  },
+  {
+    "feature_set": "ALL",
+    "feature_count": 3608,
+    "classifier": "K-NN",
+    "k": 5,
+    "distance": "euclidean",
+    "scaling": "TRAIN population mean/std",
+    "val_accuracy": 0.7133152173913043,
+    "val_macro_f1": 0.6992149684112714,
+    "prediction_seconds": 1.5074683999991976
+  },
+  {
+    "feature_set": "ALL",
+    "feature_count": 3608,
+    "classifier": "K-NN",
+    "k": 9,
+    "distance": "euclidean",
+    "scaling": "TRAIN population mean/std",
+    "val_accuracy": 0.7241847826086957,
+    "val_macro_f1": 0.7066087664593603,
+    "prediction_seconds": 1.5311629000061657
+  },
+  {
+    "feature_set": "ALL",
+    "feature_count": 3608,
+    "classifier": "K-NN",
+    "k": 15,
+    "distance": "euclidean",
+    "scaling": "TRAIN population mean/std",
+    "val_accuracy": 0.7105978260869565,
+    "val_macro_f1": 0.6871560600773797,
+    "prediction_seconds": 1.8001374000014039
+  },
+  {
+    "feature_set": "ALL",
+    "feature_count": 3608,
+    "classifier": "K-NN",
+    "k": 3,
+    "distance": "cosine",
+    "scaling": "TRAIN population mean/std",
+    "val_accuracy": 0.7404891304347826,
+    "val_macro_f1": 0.7370106298019926,
+    "prediction_seconds": 1.2014173000061419
+  },
+  {
+    "feature_set": "ALL",
+    "feature_count": 3608,
+    "classifier": "K-NN",
+    "k": 5,
+    "distance": "cosine",
+    "scaling": "TRAIN population mean/std",
+    "val_accuracy": 0.7622282608695652,
+    "val_macro_f1": 0.7605399883681055,
+    "prediction_seconds": 1.35028169999714
+  },
+  {
+    "feature_set": "ALL",
+    "feature_count": 3608,
+    "classifier": "K-NN",
+    "k": 9,
+    "distance": "cosine",
+    "scaling": "TRAIN population mean/std",
+    "val_accuracy": 0.7880434782608695,
+    "val_macro_f1": 0.7857776365995434,
+    "prediction_seconds": 2.22857340000337
+  },
+  {
+    "feature_set": "ALL",
+    "feature_count": 3608,
+    "classifier": "K-NN",
+    "k": 15,
+    "distance": "cosine",
+    "scaling": "TRAIN population mean/std",
+    "val_accuracy": 0.7989130434782609,
+    "val_macro_f1": 0.7964228664674663,
+    "prediction_seconds": 1.2947686999978032
+  }
+]

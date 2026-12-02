@@ -1,10 +1,11 @@
 {
   "vocabulary_size": 200,
   "classifier": "K-NN",
-  "k": 3,
+  "k": 15,
   "distance": "cosine",
   "histogram_normalisation": "L1",
-  "val_accuracy": 0.11548913043478261,
-  "val_macro_f1": 0.11410722793275122,
-  "prediction_seconds": 0.23253789999580476
+  "val_accuracy": 0.11820652173913043,
+  "val_macro_f1": 0.11405478714957122,
+  "prediction_seconds": 0.21312810000381432,
+  "scaling": "TRAIN population mean/std"
 }

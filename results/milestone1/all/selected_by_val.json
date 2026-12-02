@@ -1,0 +1,11 @@
+{
+  "feature_set": "ALL",
+  "feature_count": 3608,
+  "classifier": "K-NN",
+  "k": 15,
+  "distance": "cosine",
+  "scaling": "TRAIN population mean/std",
+  "val_accuracy": 0.7989130434782609,
+  "val_macro_f1": 0.7964228664674663,
+  "prediction_seconds": 1.2947686999978032
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "feature_set": "transformer",
+    "feature_count": 768,
+    "classifier": "1-NN",
+    "k": 1,
+    "distance": "euclidean",
+    "scaling": "TRAIN population mean/std",
+    "test_accuracy": 0.8814390842191333,
+    "test_macro_f1": 0.8800962815640221,
+    "prediction_seconds": 2.214707200007979
+  },
+  {
+    "feature_set": "bovw",
+    "feature_count": 200,
+    "classifier": "1-NN",
+    "k": 1,
+    "distance": "euclidean",
+    "scaling": "TRAIN population mean/std",
+    "test_accuracy": 0.052875442899972744,
+    "test_macro_f1": 0.049957885246464405,
+    "prediction_seconds": 0.9637551000050735
+  }
+]

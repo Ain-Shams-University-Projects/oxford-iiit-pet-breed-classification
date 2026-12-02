@@ -7,8 +7,11 @@ import numpy as np
 from src.common.metrics import (
     macro_f1_score,
 )
-from src.common.nearest_neighbors import predict_knn
-
+from src.common.nearest_neighbors import (
+    apply_standardizer,
+    fit_standardizer,
+    predict_knn,
+)
 
 FEATURE_DIRECTORY = Path(
     "features/bovw"
@@ -88,13 +91,27 @@ def main():
         selected["k"],
     )
     print("L1 normalisation: passed")
+    print("Fitting standardizer on TRAIN only...")
 
+    mean, std = fit_standardizer(train)
+
+    standardized_train = apply_standardizer(
+        train,
+        mean,
+        std,
+    )
+
+    standardized_test = apply_standardizer(
+        test,
+        mean,
+        std,
+    )
     started = perf_counter()
 
     predictions = predict_knn(
-        train,
+        standardized_train,
         train_labels,
-        test,
+        standardized_test,
         k=selected["k"],
         distance=selected["distance"],
         query_batch_size=64,
@@ -130,6 +147,7 @@ def main():
         "test_accuracy": accuracy,
         "test_macro_f1": macro_f1,
         "prediction_seconds": elapsed,
+        "scaling": "TRAIN population mean/std",
     }
 
     RESULT_DIRECTORY.mkdir(

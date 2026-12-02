@@ -1,0 +1,92 @@
+{
+  "name": "ALL",
+  "order": [
+    "handcrafted",
+    "transformer",
+    "bovw"
+  ],
+  "bovw_vocabulary_size": 200,
+  "splits": {
+    "train": {
+      "shape": [
+        2944,
+        3608
+      ],
+      "dtype": "float64",
+      "dimensions": {
+        "handcrafted": 2640,
+        "transformer": 768,
+        "bovw": 200
+      },
+      "column_ranges": {
+        "handcrafted": [
+          0,
+          2640
+        ],
+        "transformer": [
+          2640,
+          3408
+        ],
+        "bovw": [
+          3408,
+          3608
+        ]
+      },
+      "elapsed_seconds": 0.19627409998793155
+    },
+    "val": {
+      "shape": [
+        736,
+        3608
+      ],
+      "dtype": "float64",
+      "dimensions": {
+        "handcrafted": 2640,
+        "transformer": 768,
+        "bovw": 200
+      },
+      "column_ranges": {
+        "handcrafted": [
+          0,
+          2640
+        ],
+        "transformer": [
+          2640,
+          3408
+        ],
+        "bovw": [
+          3408,
+          3608
+        ]
+      },
+      "elapsed_seconds": 0.04557859999476932
+    },
+    "test": {
+      "shape": [
+        3669,
+        3608
+      ],
+      "dtype": "float64",
+      "dimensions": {
+        "handcrafted": 2640,
+        "transformer": 768,
+        "bovw": 200
+      },
+      "column_ranges": {
+        "handcrafted": [
+          0,
+          2640
+        ],
+        "transformer": [
+          2640,
+          3408
+        ],
+        "bovw": [
+          3408,
+          3608
+        ]
+      },
+      "elapsed_seconds": 0.27999999999883585
+    }
+  }
+}

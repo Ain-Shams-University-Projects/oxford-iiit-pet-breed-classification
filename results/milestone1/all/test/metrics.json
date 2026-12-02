@@ -1,0 +1,23 @@
+[
+  {
+    "feature_set": "ALL",
+    "classifier": "1-NN",
+    "distance": "euclidean",
+    "k": 1,
+    "selection": "fixed project requirement",
+    "prediction_seconds": 8.66173439999693,
+    "test_accuracy": 0.6440446988280185,
+    "test_macro_f1": 0.6327398803345157
+  },
+  {
+    "feature_set": "ALL",
+    "classifier": "K-NN",
+    "distance": "cosine",
+    "k": 15,
+    "selection": "frozen from VAL",
+    "val_accuracy_used_for_selection": 0.7989130434782609,
+    "prediction_seconds": 4.491122199993697,
+    "test_accuracy": 0.7781411828836196,
+    "test_macro_f1": 0.7719628739830094
+  }
+]

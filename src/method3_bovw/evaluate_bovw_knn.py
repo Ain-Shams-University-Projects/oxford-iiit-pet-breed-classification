@@ -7,7 +7,11 @@ import numpy as np
 from src.common.metrics import (
     macro_f1_score,
 )
-from src.common.nearest_neighbors import predict_knn
+from src.common.nearest_neighbors import (
+    apply_standardizer,
+    fit_standardizer,
+    predict_knn,
+)
 
 
 FEATURE_DIRECTORY = Path(
@@ -68,6 +72,21 @@ def main():
         / "val_bovw_labels.npy",
         allow_pickle=False,
     )
+    print("Fitting standardizer on TRAIN only...")
+
+    mean, std = fit_standardizer(train)
+
+    standardized_train = apply_standardizer(
+        train,
+        mean,
+        std,
+    )
+
+    standardized_val = apply_standardizer(
+        val,
+        mean,
+        std,
+    )
 
     RESULT_DIRECTORY.mkdir(
         parents=True,
@@ -81,9 +100,9 @@ def main():
             started = perf_counter()
 
             predictions = predict_knn(
-                train,
+                standardized_train,
                 train_labels,
-                val,
+                standardized_val,
                 k=k,
                 distance=distance,
                 query_batch_size=64,
@@ -111,6 +130,7 @@ def main():
                 "val_accuracy": accuracy,
                 "val_macro_f1": macro_f1,
                 "prediction_seconds": elapsed,
+                "scaling": "TRAIN population mean/std",
             }
 
             results.append(result)

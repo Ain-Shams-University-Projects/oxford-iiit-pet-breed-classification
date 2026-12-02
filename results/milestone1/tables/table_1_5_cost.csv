@@ -1,0 +1,80 @@
+category,configuration,feature_count,extraction_seconds_per_image,matrix_storage_bytes,bytes_per_feature_vector,selection_seconds,prediction_seconds_per_image,hardware,notes
+feature_method,all_handcrafted,2640,0.00868551877901241,77489408,21120.03488689016,,0.0017093080403365417,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",Serial measured component timings
+feature_method,transformer,768,0.14398678770782233,11271296,3072.034886890161,,0.00039303720359645176,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel","Frozen Swin-Tiny on CPU, batch size 16"
+feature_method,bovw,200,0.013242721231942232,2935328,800.0348868901608,,0.00042889076042651285,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",SIFT extraction plus assignment to selected 200-word vocabulary
+feature_method,ALL,3608,7.63150722264475e-05,105902144,28864.03488689016,,0.0012240725538276633,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",Concatenation cost only; source extraction costs reported separately
+mrmr_selection,mrmr_k20,20,,,160,24.437518399994588,,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",TRAIN-only mrmr-selection 0.2.8; F-statistic / mean absolute Pearson redundancy
+mrmr_selection,mrmr_k50,50,,,400,30.898001299996395,,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",TRAIN-only mrmr-selection 0.2.8; F-statistic / mean absolute Pearson redundancy
+mrmr_selection,mrmr_k100,100,,,800,52.1798720999941,0.0002048487053690623,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",TRAIN-only mrmr-selection 0.2.8; F-statistic / mean absolute Pearson redundancy
+knn_val_prediction,colour_euclidean_k3,90,,,720,,0.00026099307064728435,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,colour_euclidean_k5,90,,,720,,0.0003421221467365483,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,colour_euclidean_k9,90,,,720,,0.00044596698369233587,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,colour_euclidean_k15,90,,,720,,0.0004953207880451215,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,colour_cosine_k3,90,,,720,,0.0002482972826051675,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,colour_cosine_k5,90,,,720,,0.00040313682065180217,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,colour_cosine_k9,90,,,720,,0.00033084687500021295,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,colour_cosine_k15,90,,,720,,0.0003457843749955551,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,lbp_euclidean_k3,170,,,1360,,0.0003840899456542462,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,lbp_euclidean_k5,170,,,1360,,0.0005263315217392949,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,lbp_euclidean_k9,170,,,1360,,0.00041832812499982856,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,lbp_euclidean_k15,170,,,1360,,0.0004382366847771071,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,lbp_cosine_k3,170,,,1360,,0.0004875631793469359,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,lbp_cosine_k5,170,,,1360,,0.00033971766304049476,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,lbp_cosine_k9,170,,,1360,,0.0005291142662985214,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,lbp_cosine_k15,170,,,1360,,0.0005051429347788697,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,glcm_euclidean_k3,40,,,320,,0.00023337690216699823,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,glcm_euclidean_k5,40,,,320,,0.00030737527173068486,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,glcm_euclidean_k9,40,,,320,,0.00024315448369001703,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,glcm_euclidean_k15,40,,,320,,0.00024808192934553676,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,glcm_cosine_k3,40,,,320,,0.00024918206521879654,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,glcm_cosine_k5,40,,,320,,0.00047704320652132003,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,glcm_cosine_k9,40,,,320,,0.0006029313858759807,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,glcm_cosine_k15,40,,,320,,0.0004785009510847569,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,hog_euclidean_k3,1764,,,14112,,0.0065949949728193406,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,hog_euclidean_k5,1764,,,14112,,0.006417588858697775,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,hog_euclidean_k9,1764,,,14112,,0.006327758967393532,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,hog_euclidean_k15,1764,,,14112,,0.0050658226902135575,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,hog_cosine_k3,1764,,,14112,,0.007727142934784396,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,hog_cosine_k5,1764,,,14112,,0.008353703396739113,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,hog_cosine_k9,1764,,,14112,,0.006817064402174883,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,hog_cosine_k15,1764,,,14112,,0.003788199456513884,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,pooled_hog_euclidean_k3,576,,,4608,,0.0009327826086934257,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,pooled_hog_euclidean_k5,576,,,4608,,0.0008280467391357334,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,pooled_hog_euclidean_k9,576,,,4608,,0.0006767452445689306,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,pooled_hog_euclidean_k15,576,,,4608,,0.0008326781250082644,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,pooled_hog_cosine_k3,576,,,4608,,0.0005971466032603886,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,pooled_hog_cosine_k5,576,,,4608,,0.0008291237771750868,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,pooled_hog_cosine_k9,576,,,4608,,0.00046310611413030966,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,pooled_hog_cosine_k15,576,,,4608,,0.00055607513586833,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,all_handcrafted_euclidean_k3,2640,,,21120,,0.0008146133152224692,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,all_handcrafted_euclidean_k5,2640,,,21120,,0.0009230354619573874,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,all_handcrafted_euclidean_k9,2640,,,21120,,0.001801996875003723,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,all_handcrafted_euclidean_k15,2640,,,21120,,0.0016546561141299405,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,all_handcrafted_cosine_k3,2640,,,21120,,0.0008635237771791847,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,all_handcrafted_cosine_k5,2640,,,21120,,0.0005963194293460971,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,all_handcrafted_cosine_k9,2640,,,21120,,0.0007224099184717804,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,all_handcrafted_cosine_k15,2640,,,21120,,0.0006196119565194512,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,transformer_euclidean_k3,768,,,6144,,0.0005007423913056024,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,transformer_euclidean_k5,768,,,6144,,0.000835551902177347,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,transformer_euclidean_k9,768,,,6144,,0.001043614538048132,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,transformer_euclidean_k15,768,,,6144,,0.0006028097826085444,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,transformer_cosine_k3,768,,,6144,,0.0005881741847825533,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,transformer_cosine_k5,768,,,6144,,0.0005899978260834399,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,transformer_cosine_k9,768,,,6144,,0.0005836273097805173,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,transformer_cosine_k15,768,,,6144,,0.0005727521739058632,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,bovw_euclidean_k3,200,,,1600,,0.0004233274456688061,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,bovw_euclidean_k5,200,,,1600,,0.0004532400815190593,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,bovw_euclidean_k9,200,,,1600,,0.0006427418478106911,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,bovw_euclidean_k15,200,,,1600,,0.00027136141305005447,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,bovw_cosine_k3,200,,,1600,,0.00029293790760715166,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,bovw_cosine_k5,200,,,1600,,0.0003786364130499588,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,bovw_cosine_k9,200,,,1600,,0.00033373790760695397,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,bovw_cosine_k15,200,,,1600,,0.0002895762228312695,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,ALL_euclidean_k3,3608,,,28864,,0.0018932899456558516,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,ALL_euclidean_k5,3608,,,28864,,0.002048190760868475,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,ALL_euclidean_k9,3608,,,28864,,0.0020803843750083774,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,ALL_euclidean_k15,3608,,,28864,,0.0024458388586975598,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,ALL_cosine_k3,3608,,,28864,,0.0016323604619648668,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,ALL_cosine_k5,3608,,,28864,,0.0018346218749961142,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,ALL_cosine_k9,3608,,,28864,,0.0030279529891350135,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
+knn_val_prediction,ALL_cosine_k15,3608,,,28864,,0.0017591966032578848,"Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",VAL prediction timing
