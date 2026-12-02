@@ -106,10 +106,10 @@ def main():
     )
 
     if (
-        train.shape != (2944, 3608)
-        or val.shape != (736, 3608)
-        or dictionary["feature_count"] != 3608
-        or len(dictionary["columns"]) != 3608
+        train.shape != (2944, EXPECTED_FEATURE_COUNT)
+        or val.shape != (736, EXPECTED_FEATURE_COUNT)
+        or dictionary["feature_count"] != EXPECTED_FEATURE_COUNT
+        or len(dictionary["columns"]) != EXPECTED_FEATURE_COUNT
     ):
         raise ValueError(
             "Unexpected ALL artefacts"

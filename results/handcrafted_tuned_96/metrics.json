@@ -1,0 +1,43 @@
+{
+  "configuration": {
+    "name": "handcrafted_tuned_96",
+    "size": 96,
+    "filter": "none",
+    "contrast": "none",
+    "normalize": false
+  },
+  "feature_count": 5232,
+  "family_order": [
+    "colour",
+    "lbp",
+    "glcm",
+    "hog",
+    "pooled_hog"
+  ],
+  "family_weights": [
+    2.0,
+    2.0,
+    2.0,
+    1.0,
+    1.0
+  ],
+  "weighting_rule": "factor / sqrt(number of family columns), applied after TRAIN standardisation",
+  "classifier": {
+    "name": "K-NN",
+    "k": 3,
+    "distance": "euclidean"
+  },
+  "selection_policy": "configuration, weights, k, and distance selected on VAL only",
+  "results": {
+    "val": {
+      "accuracy": 0.19157608695652173,
+      "macro_f1": 0.1883569833291328,
+      "prediction_seconds": 10.130985200001305
+    },
+    "test": {
+      "accuracy": 0.08857999454892342,
+      "macro_f1": 0.08826551117846271,
+      "prediction_seconds": 10.3644103000006
+    }
+  }
+}

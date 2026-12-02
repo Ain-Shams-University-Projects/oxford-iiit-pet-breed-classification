@@ -1,0 +1,20 @@
+{
+    "stage": 1,
+    "resolution": 64,
+    "feature_count": 2640,
+    "family_weights": [
+        2,
+        2,
+        2,
+        1,
+        1
+    ],
+    "k": 3,
+    "distance": "cosine",
+    "val_accuracy": 0.1875,
+    "val_macro_f1": 0.18406026938882408,
+    "val_correct": 138,
+    "test_accuracy": 0.09294085581902425,
+    "test_macro_f1": 0.09127038425022824,
+    "test_correct": 341
+}

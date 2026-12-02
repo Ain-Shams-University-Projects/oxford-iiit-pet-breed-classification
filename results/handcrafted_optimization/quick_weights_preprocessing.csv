@@ -1,0 +1,2 @@
+name,size,filter,contrast,normalize,weighting,k,distance,feature_count,val_accuracy,val_macro_f1,prediction_seconds,extraction_seconds,cache_source
+r64_none_none_n0,64,none,none,False,original,1,euclidean,2640,0.12228260869565218,0.11606123209167953,5.507265300000199,,existing baseline cache

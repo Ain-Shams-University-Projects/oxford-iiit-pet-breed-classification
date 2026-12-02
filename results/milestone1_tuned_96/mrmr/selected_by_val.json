@@ -1,0 +1,21 @@
+{
+  "selected_feature_count": 100,
+  "mrmr_package": "mrmr-selection",
+  "mrmr_version": "0.2.8",
+  "fit_split": "TRAIN",
+  "relevance": "ANOVA F-statistic",
+  "redundancy": "absolute Pearson correlation",
+  "combination": "relevance divided by mean redundancy",
+  "selection_seconds": 217.8508425,
+  "classifier": "K-NN",
+  "classifier_k": 15,
+  "classifier_distance": "cosine",
+  "classifier_selection": "frozen from ALL VAL grid",
+  "scaling": "TRAIN population mean/std after column selection",
+  "val_accuracy": 0.8804347826086957,
+  "val_macro_f1": 0.8775779423099447,
+  "prediction_seconds": 0.3301124000008713,
+  "method_distribution": {
+    "transformer": 100
+  }
+}

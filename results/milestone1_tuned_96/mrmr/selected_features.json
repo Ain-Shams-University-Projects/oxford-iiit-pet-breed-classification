@@ -1,0 +1,1198 @@
+{
+  "20": [
+    {
+      "rank": 1,
+      "all_index": 5638,
+      "name": "backbone.swin_t.feature_406",
+      "method": "transformer",
+      "source_index": 406
+    },
+    {
+      "rank": 2,
+      "all_index": 5431,
+      "name": "backbone.swin_t.feature_199",
+      "method": "transformer",
+      "source_index": 199
+    },
+    {
+      "rank": 3,
+      "all_index": 5325,
+      "name": "backbone.swin_t.feature_093",
+      "method": "transformer",
+      "source_index": 93
+    },
+    {
+      "rank": 4,
+      "all_index": 5811,
+      "name": "backbone.swin_t.feature_579",
+      "method": "transformer",
+      "source_index": 579
+    },
+    {
+      "rank": 5,
+      "all_index": 5263,
+      "name": "backbone.swin_t.feature_031",
+      "method": "transformer",
+      "source_index": 31
+    },
+    {
+      "rank": 6,
+      "all_index": 5320,
+      "name": "backbone.swin_t.feature_088",
+      "method": "transformer",
+      "source_index": 88
+    },
+    {
+      "rank": 7,
+      "all_index": 5995,
+      "name": "backbone.swin_t.feature_763",
+      "method": "transformer",
+      "source_index": 763
+    },
+    {
+      "rank": 8,
+      "all_index": 5955,
+      "name": "backbone.swin_t.feature_723",
+      "method": "transformer",
+      "source_index": 723
+    },
+    {
+      "rank": 9,
+      "all_index": 5245,
+      "name": "backbone.swin_t.feature_013",
+      "method": "transformer",
+      "source_index": 13
+    },
+    {
+      "rank": 10,
+      "all_index": 5818,
+      "name": "backbone.swin_t.feature_586",
+      "method": "transformer",
+      "source_index": 586
+    },
+    {
+      "rank": 11,
+      "all_index": 5558,
+      "name": "backbone.swin_t.feature_326",
+      "method": "transformer",
+      "source_index": 326
+    },
+    {
+      "rank": 12,
+      "all_index": 5686,
+      "name": "backbone.swin_t.feature_454",
+      "method": "transformer",
+      "source_index": 454
+    },
+    {
+      "rank": 13,
+      "all_index": 5841,
+      "name": "backbone.swin_t.feature_609",
+      "method": "transformer",
+      "source_index": 609
+    },
+    {
+      "rank": 14,
+      "all_index": 5569,
+      "name": "backbone.swin_t.feature_337",
+      "method": "transformer",
+      "source_index": 337
+    },
+    {
+      "rank": 15,
+      "all_index": 5747,
+      "name": "backbone.swin_t.feature_515",
+      "method": "transformer",
+      "source_index": 515
+    },
+    {
+      "rank": 16,
+      "all_index": 5787,
+      "name": "backbone.swin_t.feature_555",
+      "method": "transformer",
+      "source_index": 555
+    },
+    {
+      "rank": 17,
+      "all_index": 5907,
+      "name": "backbone.swin_t.feature_675",
+      "method": "transformer",
+      "source_index": 675
+    },
+    {
+      "rank": 18,
+      "all_index": 5264,
+      "name": "backbone.swin_t.feature_032",
+      "method": "transformer",
+      "source_index": 32
+    },
+    {
+      "rank": 19,
+      "all_index": 5233,
+      "name": "backbone.swin_t.feature_001",
+      "method": "transformer",
+      "source_index": 1
+    },
+    {
+      "rank": 20,
+      "all_index": 5743,
+      "name": "backbone.swin_t.feature_511",
+      "method": "transformer",
+      "source_index": 511
+    }
+  ],
+  "50": [
+    {
+      "rank": 1,
+      "all_index": 5638,
+      "name": "backbone.swin_t.feature_406",
+      "method": "transformer",
+      "source_index": 406
+    },
+    {
+      "rank": 2,
+      "all_index": 5431,
+      "name": "backbone.swin_t.feature_199",
+      "method": "transformer",
+      "source_index": 199
+    },
+    {
+      "rank": 3,
+      "all_index": 5325,
+      "name": "backbone.swin_t.feature_093",
+      "method": "transformer",
+      "source_index": 93
+    },
+    {
+      "rank": 4,
+      "all_index": 5811,
+      "name": "backbone.swin_t.feature_579",
+      "method": "transformer",
+      "source_index": 579
+    },
+    {
+      "rank": 5,
+      "all_index": 5263,
+      "name": "backbone.swin_t.feature_031",
+      "method": "transformer",
+      "source_index": 31
+    },
+    {
+      "rank": 6,
+      "all_index": 5320,
+      "name": "backbone.swin_t.feature_088",
+      "method": "transformer",
+      "source_index": 88
+    },
+    {
+      "rank": 7,
+      "all_index": 5995,
+      "name": "backbone.swin_t.feature_763",
+      "method": "transformer",
+      "source_index": 763
+    },
+    {
+      "rank": 8,
+      "all_index": 5955,
+      "name": "backbone.swin_t.feature_723",
+      "method": "transformer",
+      "source_index": 723
+    },
+    {
+      "rank": 9,
+      "all_index": 5245,
+      "name": "backbone.swin_t.feature_013",
+      "method": "transformer",
+      "source_index": 13
+    },
+    {
+      "rank": 10,
+      "all_index": 5818,
+      "name": "backbone.swin_t.feature_586",
+      "method": "transformer",
+      "source_index": 586
+    },
+    {
+      "rank": 11,
+      "all_index": 5558,
+      "name": "backbone.swin_t.feature_326",
+      "method": "transformer",
+      "source_index": 326
+    },
+    {
+      "rank": 12,
+      "all_index": 5686,
+      "name": "backbone.swin_t.feature_454",
+      "method": "transformer",
+      "source_index": 454
+    },
+    {
+      "rank": 13,
+      "all_index": 5841,
+      "name": "backbone.swin_t.feature_609",
+      "method": "transformer",
+      "source_index": 609
+    },
+    {
+      "rank": 14,
+      "all_index": 5569,
+      "name": "backbone.swin_t.feature_337",
+      "method": "transformer",
+      "source_index": 337
+    },
+    {
+      "rank": 15,
+      "all_index": 5747,
+      "name": "backbone.swin_t.feature_515",
+      "method": "transformer",
+      "source_index": 515
+    },
+    {
+      "rank": 16,
+      "all_index": 5787,
+      "name": "backbone.swin_t.feature_555",
+      "method": "transformer",
+      "source_index": 555
+    },
+    {
+      "rank": 17,
+      "all_index": 5907,
+      "name": "backbone.swin_t.feature_675",
+      "method": "transformer",
+      "source_index": 675
+    },
+    {
+      "rank": 18,
+      "all_index": 5264,
+      "name": "backbone.swin_t.feature_032",
+      "method": "transformer",
+      "source_index": 32
+    },
+    {
+      "rank": 19,
+      "all_index": 5233,
+      "name": "backbone.swin_t.feature_001",
+      "method": "transformer",
+      "source_index": 1
+    },
+    {
+      "rank": 20,
+      "all_index": 5743,
+      "name": "backbone.swin_t.feature_511",
+      "method": "transformer",
+      "source_index": 511
+    },
+    {
+      "rank": 21,
+      "all_index": 5582,
+      "name": "backbone.swin_t.feature_350",
+      "method": "transformer",
+      "source_index": 350
+    },
+    {
+      "rank": 22,
+      "all_index": 5424,
+      "name": "backbone.swin_t.feature_192",
+      "method": "transformer",
+      "source_index": 192
+    },
+    {
+      "rank": 23,
+      "all_index": 5408,
+      "name": "backbone.swin_t.feature_176",
+      "method": "transformer",
+      "source_index": 176
+    },
+    {
+      "rank": 24,
+      "all_index": 5403,
+      "name": "backbone.swin_t.feature_171",
+      "method": "transformer",
+      "source_index": 171
+    },
+    {
+      "rank": 25,
+      "all_index": 5241,
+      "name": "backbone.swin_t.feature_009",
+      "method": "transformer",
+      "source_index": 9
+    },
+    {
+      "rank": 26,
+      "all_index": 5572,
+      "name": "backbone.swin_t.feature_340",
+      "method": "transformer",
+      "source_index": 340
+    },
+    {
+      "rank": 27,
+      "all_index": 5428,
+      "name": "backbone.swin_t.feature_196",
+      "method": "transformer",
+      "source_index": 196
+    },
+    {
+      "rank": 28,
+      "all_index": 5571,
+      "name": "backbone.swin_t.feature_339",
+      "method": "transformer",
+      "source_index": 339
+    },
+    {
+      "rank": 29,
+      "all_index": 5400,
+      "name": "backbone.swin_t.feature_168",
+      "method": "transformer",
+      "source_index": 168
+    },
+    {
+      "rank": 30,
+      "all_index": 5735,
+      "name": "backbone.swin_t.feature_503",
+      "method": "transformer",
+      "source_index": 503
+    },
+    {
+      "rank": 31,
+      "all_index": 5327,
+      "name": "backbone.swin_t.feature_095",
+      "method": "transformer",
+      "source_index": 95
+    },
+    {
+      "rank": 32,
+      "all_index": 5998,
+      "name": "backbone.swin_t.feature_766",
+      "method": "transformer",
+      "source_index": 766
+    },
+    {
+      "rank": 33,
+      "all_index": 5675,
+      "name": "backbone.swin_t.feature_443",
+      "method": "transformer",
+      "source_index": 443
+    },
+    {
+      "rank": 34,
+      "all_index": 5555,
+      "name": "backbone.swin_t.feature_323",
+      "method": "transformer",
+      "source_index": 323
+    },
+    {
+      "rank": 35,
+      "all_index": 5487,
+      "name": "backbone.swin_t.feature_255",
+      "method": "transformer",
+      "source_index": 255
+    },
+    {
+      "rank": 36,
+      "all_index": 5566,
+      "name": "backbone.swin_t.feature_334",
+      "method": "transformer",
+      "source_index": 334
+    },
+    {
+      "rank": 37,
+      "all_index": 5991,
+      "name": "backbone.swin_t.feature_759",
+      "method": "transformer",
+      "source_index": 759
+    },
+    {
+      "rank": 38,
+      "all_index": 5554,
+      "name": "backbone.swin_t.feature_322",
+      "method": "transformer",
+      "source_index": 322
+    },
+    {
+      "rank": 39,
+      "all_index": 5417,
+      "name": "backbone.swin_t.feature_185",
+      "method": "transformer",
+      "source_index": 185
+    },
+    {
+      "rank": 40,
+      "all_index": 5918,
+      "name": "backbone.swin_t.feature_686",
+      "method": "transformer",
+      "source_index": 686
+    },
+    {
+      "rank": 41,
+      "all_index": 5493,
+      "name": "backbone.swin_t.feature_261",
+      "method": "transformer",
+      "source_index": 261
+    },
+    {
+      "rank": 42,
+      "all_index": 5997,
+      "name": "backbone.swin_t.feature_765",
+      "method": "transformer",
+      "source_index": 765
+    },
+    {
+      "rank": 43,
+      "all_index": 5248,
+      "name": "backbone.swin_t.feature_016",
+      "method": "transformer",
+      "source_index": 16
+    },
+    {
+      "rank": 44,
+      "all_index": 5464,
+      "name": "backbone.swin_t.feature_232",
+      "method": "transformer",
+      "source_index": 232
+    },
+    {
+      "rank": 45,
+      "all_index": 5849,
+      "name": "backbone.swin_t.feature_617",
+      "method": "transformer",
+      "source_index": 617
+    },
+    {
+      "rank": 46,
+      "all_index": 5475,
+      "name": "backbone.swin_t.feature_243",
+      "method": "transformer",
+      "source_index": 243
+    },
+    {
+      "rank": 47,
+      "all_index": 5461,
+      "name": "backbone.swin_t.feature_229",
+      "method": "transformer",
+      "source_index": 229
+    },
+    {
+      "rank": 48,
+      "all_index": 5892,
+      "name": "backbone.swin_t.feature_660",
+      "method": "transformer",
+      "source_index": 660
+    },
+    {
+      "rank": 49,
+      "all_index": 5313,
+      "name": "backbone.swin_t.feature_081",
+      "method": "transformer",
+      "source_index": 81
+    },
+    {
+      "rank": 50,
+      "all_index": 5501,
+      "name": "backbone.swin_t.feature_269",
+      "method": "transformer",
+      "source_index": 269
+    }
+  ],
+  "100": [
+    {
+      "rank": 1,
+      "all_index": 5638,
+      "name": "backbone.swin_t.feature_406",
+      "method": "transformer",
+      "source_index": 406
+    },
+    {
+      "rank": 2,
+      "all_index": 5431,
+      "name": "backbone.swin_t.feature_199",
+      "method": "transformer",
+      "source_index": 199
+    },
+    {
+      "rank": 3,
+      "all_index": 5325,
+      "name": "backbone.swin_t.feature_093",
+      "method": "transformer",
+      "source_index": 93
+    },
+    {
+      "rank": 4,
+      "all_index": 5811,
+      "name": "backbone.swin_t.feature_579",
+      "method": "transformer",
+      "source_index": 579
+    },
+    {
+      "rank": 5,
+      "all_index": 5263,
+      "name": "backbone.swin_t.feature_031",
+      "method": "transformer",
+      "source_index": 31
+    },
+    {
+      "rank": 6,
+      "all_index": 5320,
+      "name": "backbone.swin_t.feature_088",
+      "method": "transformer",
+      "source_index": 88
+    },
+    {
+      "rank": 7,
+      "all_index": 5995,
+      "name": "backbone.swin_t.feature_763",
+      "method": "transformer",
+      "source_index": 763
+    },
+    {
+      "rank": 8,
+      "all_index": 5955,
+      "name": "backbone.swin_t.feature_723",
+      "method": "transformer",
+      "source_index": 723
+    },
+    {
+      "rank": 9,
+      "all_index": 5245,
+      "name": "backbone.swin_t.feature_013",
+      "method": "transformer",
+      "source_index": 13
+    },
+    {
+      "rank": 10,
+      "all_index": 5818,
+      "name": "backbone.swin_t.feature_586",
+      "method": "transformer",
+      "source_index": 586
+    },
+    {
+      "rank": 11,
+      "all_index": 5558,
+      "name": "backbone.swin_t.feature_326",
+      "method": "transformer",
+      "source_index": 326
+    },
+    {
+      "rank": 12,
+      "all_index": 5686,
+      "name": "backbone.swin_t.feature_454",
+      "method": "transformer",
+      "source_index": 454
+    },
+    {
+      "rank": 13,
+      "all_index": 5841,
+      "name": "backbone.swin_t.feature_609",
+      "method": "transformer",
+      "source_index": 609
+    },
+    {
+      "rank": 14,
+      "all_index": 5569,
+      "name": "backbone.swin_t.feature_337",
+      "method": "transformer",
+      "source_index": 337
+    },
+    {
+      "rank": 15,
+      "all_index": 5747,
+      "name": "backbone.swin_t.feature_515",
+      "method": "transformer",
+      "source_index": 515
+    },
+    {
+      "rank": 16,
+      "all_index": 5787,
+      "name": "backbone.swin_t.feature_555",
+      "method": "transformer",
+      "source_index": 555
+    },
+    {
+      "rank": 17,
+      "all_index": 5907,
+      "name": "backbone.swin_t.feature_675",
+      "method": "transformer",
+      "source_index": 675
+    },
+    {
+      "rank": 18,
+      "all_index": 5264,
+      "name": "backbone.swin_t.feature_032",
+      "method": "transformer",
+      "source_index": 32
+    },
+    {
+      "rank": 19,
+      "all_index": 5233,
+      "name": "backbone.swin_t.feature_001",
+      "method": "transformer",
+      "source_index": 1
+    },
+    {
+      "rank": 20,
+      "all_index": 5743,
+      "name": "backbone.swin_t.feature_511",
+      "method": "transformer",
+      "source_index": 511
+    },
+    {
+      "rank": 21,
+      "all_index": 5582,
+      "name": "backbone.swin_t.feature_350",
+      "method": "transformer",
+      "source_index": 350
+    },
+    {
+      "rank": 22,
+      "all_index": 5424,
+      "name": "backbone.swin_t.feature_192",
+      "method": "transformer",
+      "source_index": 192
+    },
+    {
+      "rank": 23,
+      "all_index": 5408,
+      "name": "backbone.swin_t.feature_176",
+      "method": "transformer",
+      "source_index": 176
+    },
+    {
+      "rank": 24,
+      "all_index": 5403,
+      "name": "backbone.swin_t.feature_171",
+      "method": "transformer",
+      "source_index": 171
+    },
+    {
+      "rank": 25,
+      "all_index": 5241,
+      "name": "backbone.swin_t.feature_009",
+      "method": "transformer",
+      "source_index": 9
+    },
+    {
+      "rank": 26,
+      "all_index": 5572,
+      "name": "backbone.swin_t.feature_340",
+      "method": "transformer",
+      "source_index": 340
+    },
+    {
+      "rank": 27,
+      "all_index": 5428,
+      "name": "backbone.swin_t.feature_196",
+      "method": "transformer",
+      "source_index": 196
+    },
+    {
+      "rank": 28,
+      "all_index": 5571,
+      "name": "backbone.swin_t.feature_339",
+      "method": "transformer",
+      "source_index": 339
+    },
+    {
+      "rank": 29,
+      "all_index": 5400,
+      "name": "backbone.swin_t.feature_168",
+      "method": "transformer",
+      "source_index": 168
+    },
+    {
+      "rank": 30,
+      "all_index": 5735,
+      "name": "backbone.swin_t.feature_503",
+      "method": "transformer",
+      "source_index": 503
+    },
+    {
+      "rank": 31,
+      "all_index": 5327,
+      "name": "backbone.swin_t.feature_095",
+      "method": "transformer",
+      "source_index": 95
+    },
+    {
+      "rank": 32,
+      "all_index": 5998,
+      "name": "backbone.swin_t.feature_766",
+      "method": "transformer",
+      "source_index": 766
+    },
+    {
+      "rank": 33,
+      "all_index": 5675,
+      "name": "backbone.swin_t.feature_443",
+      "method": "transformer",
+      "source_index": 443
+    },
+    {
+      "rank": 34,
+      "all_index": 5555,
+      "name": "backbone.swin_t.feature_323",
+      "method": "transformer",
+      "source_index": 323
+    },
+    {
+      "rank": 35,
+      "all_index": 5487,
+      "name": "backbone.swin_t.feature_255",
+      "method": "transformer",
+      "source_index": 255
+    },
+    {
+      "rank": 36,
+      "all_index": 5566,
+      "name": "backbone.swin_t.feature_334",
+      "method": "transformer",
+      "source_index": 334
+    },
+    {
+      "rank": 37,
+      "all_index": 5991,
+      "name": "backbone.swin_t.feature_759",
+      "method": "transformer",
+      "source_index": 759
+    },
+    {
+      "rank": 38,
+      "all_index": 5554,
+      "name": "backbone.swin_t.feature_322",
+      "method": "transformer",
+      "source_index": 322
+    },
+    {
+      "rank": 39,
+      "all_index": 5417,
+      "name": "backbone.swin_t.feature_185",
+      "method": "transformer",
+      "source_index": 185
+    },
+    {
+      "rank": 40,
+      "all_index": 5918,
+      "name": "backbone.swin_t.feature_686",
+      "method": "transformer",
+      "source_index": 686
+    },
+    {
+      "rank": 41,
+      "all_index": 5493,
+      "name": "backbone.swin_t.feature_261",
+      "method": "transformer",
+      "source_index": 261
+    },
+    {
+      "rank": 42,
+      "all_index": 5997,
+      "name": "backbone.swin_t.feature_765",
+      "method": "transformer",
+      "source_index": 765
+    },
+    {
+      "rank": 43,
+      "all_index": 5248,
+      "name": "backbone.swin_t.feature_016",
+      "method": "transformer",
+      "source_index": 16
+    },
+    {
+      "rank": 44,
+      "all_index": 5464,
+      "name": "backbone.swin_t.feature_232",
+      "method": "transformer",
+      "source_index": 232
+    },
+    {
+      "rank": 45,
+      "all_index": 5849,
+      "name": "backbone.swin_t.feature_617",
+      "method": "transformer",
+      "source_index": 617
+    },
+    {
+      "rank": 46,
+      "all_index": 5475,
+      "name": "backbone.swin_t.feature_243",
+      "method": "transformer",
+      "source_index": 243
+    },
+    {
+      "rank": 47,
+      "all_index": 5461,
+      "name": "backbone.swin_t.feature_229",
+      "method": "transformer",
+      "source_index": 229
+    },
+    {
+      "rank": 48,
+      "all_index": 5892,
+      "name": "backbone.swin_t.feature_660",
+      "method": "transformer",
+      "source_index": 660
+    },
+    {
+      "rank": 49,
+      "all_index": 5313,
+      "name": "backbone.swin_t.feature_081",
+      "method": "transformer",
+      "source_index": 81
+    },
+    {
+      "rank": 50,
+      "all_index": 5501,
+      "name": "backbone.swin_t.feature_269",
+      "method": "transformer",
+      "source_index": 269
+    },
+    {
+      "rank": 51,
+      "all_index": 5255,
+      "name": "backbone.swin_t.feature_023",
+      "method": "transformer",
+      "source_index": 23
+    },
+    {
+      "rank": 52,
+      "all_index": 5990,
+      "name": "backbone.swin_t.feature_758",
+      "method": "transformer",
+      "source_index": 758
+    },
+    {
+      "rank": 53,
+      "all_index": 5810,
+      "name": "backbone.swin_t.feature_578",
+      "method": "transformer",
+      "source_index": 578
+    },
+    {
+      "rank": 54,
+      "all_index": 5434,
+      "name": "backbone.swin_t.feature_202",
+      "method": "transformer",
+      "source_index": 202
+    },
+    {
+      "rank": 55,
+      "all_index": 5789,
+      "name": "backbone.swin_t.feature_557",
+      "method": "transformer",
+      "source_index": 557
+    },
+    {
+      "rank": 56,
+      "all_index": 5872,
+      "name": "backbone.swin_t.feature_640",
+      "method": "transformer",
+      "source_index": 640
+    },
+    {
+      "rank": 57,
+      "all_index": 5578,
+      "name": "backbone.swin_t.feature_346",
+      "method": "transformer",
+      "source_index": 346
+    },
+    {
+      "rank": 58,
+      "all_index": 5968,
+      "name": "backbone.swin_t.feature_736",
+      "method": "transformer",
+      "source_index": 736
+    },
+    {
+      "rank": 59,
+      "all_index": 5868,
+      "name": "backbone.swin_t.feature_636",
+      "method": "transformer",
+      "source_index": 636
+    },
+    {
+      "rank": 60,
+      "all_index": 5677,
+      "name": "backbone.swin_t.feature_445",
+      "method": "transformer",
+      "source_index": 445
+    },
+    {
+      "rank": 61,
+      "all_index": 5738,
+      "name": "backbone.swin_t.feature_506",
+      "method": "transformer",
+      "source_index": 506
+    },
+    {
+      "rank": 62,
+      "all_index": 5785,
+      "name": "backbone.swin_t.feature_553",
+      "method": "transformer",
+      "source_index": 553
+    },
+    {
+      "rank": 63,
+      "all_index": 5688,
+      "name": "backbone.swin_t.feature_456",
+      "method": "transformer",
+      "source_index": 456
+    },
+    {
+      "rank": 64,
+      "all_index": 5631,
+      "name": "backbone.swin_t.feature_399",
+      "method": "transformer",
+      "source_index": 399
+    },
+    {
+      "rank": 65,
+      "all_index": 5358,
+      "name": "backbone.swin_t.feature_126",
+      "method": "transformer",
+      "source_index": 126
+    },
+    {
+      "rank": 66,
+      "all_index": 5809,
+      "name": "backbone.swin_t.feature_577",
+      "method": "transformer",
+      "source_index": 577
+    },
+    {
+      "rank": 67,
+      "all_index": 5781,
+      "name": "backbone.swin_t.feature_549",
+      "method": "transformer",
+      "source_index": 549
+    },
+    {
+      "rank": 68,
+      "all_index": 5806,
+      "name": "backbone.swin_t.feature_574",
+      "method": "transformer",
+      "source_index": 574
+    },
+    {
+      "rank": 69,
+      "all_index": 5469,
+      "name": "backbone.swin_t.feature_237",
+      "method": "transformer",
+      "source_index": 237
+    },
+    {
+      "rank": 70,
+      "all_index": 5823,
+      "name": "backbone.swin_t.feature_591",
+      "method": "transformer",
+      "source_index": 591
+    },
+    {
+      "rank": 71,
+      "all_index": 5534,
+      "name": "backbone.swin_t.feature_302",
+      "method": "transformer",
+      "source_index": 302
+    },
+    {
+      "rank": 72,
+      "all_index": 5457,
+      "name": "backbone.swin_t.feature_225",
+      "method": "transformer",
+      "source_index": 225
+    },
+    {
+      "rank": 73,
+      "all_index": 5438,
+      "name": "backbone.swin_t.feature_206",
+      "method": "transformer",
+      "source_index": 206
+    },
+    {
+      "rank": 74,
+      "all_index": 5978,
+      "name": "backbone.swin_t.feature_746",
+      "method": "transformer",
+      "source_index": 746
+    },
+    {
+      "rank": 75,
+      "all_index": 5271,
+      "name": "backbone.swin_t.feature_039",
+      "method": "transformer",
+      "source_index": 39
+    },
+    {
+      "rank": 76,
+      "all_index": 5812,
+      "name": "backbone.swin_t.feature_580",
+      "method": "transformer",
+      "source_index": 580
+    },
+    {
+      "rank": 77,
+      "all_index": 5401,
+      "name": "backbone.swin_t.feature_169",
+      "method": "transformer",
+      "source_index": 169
+    },
+    {
+      "rank": 78,
+      "all_index": 5622,
+      "name": "backbone.swin_t.feature_390",
+      "method": "transformer",
+      "source_index": 390
+    },
+    {
+      "rank": 79,
+      "all_index": 5853,
+      "name": "backbone.swin_t.feature_621",
+      "method": "transformer",
+      "source_index": 621
+    },
+    {
+      "rank": 80,
+      "all_index": 5422,
+      "name": "backbone.swin_t.feature_190",
+      "method": "transformer",
+      "source_index": 190
+    },
+    {
+      "rank": 81,
+      "all_index": 5984,
+      "name": "backbone.swin_t.feature_752",
+      "method": "transformer",
+      "source_index": 752
+    },
+    {
+      "rank": 82,
+      "all_index": 5492,
+      "name": "backbone.swin_t.feature_260",
+      "method": "transformer",
+      "source_index": 260
+    },
+    {
+      "rank": 83,
+      "all_index": 5410,
+      "name": "backbone.swin_t.feature_178",
+      "method": "transformer",
+      "source_index": 178
+    },
+    {
+      "rank": 84,
+      "all_index": 5301,
+      "name": "backbone.swin_t.feature_069",
+      "method": "transformer",
+      "source_index": 69
+    },
+    {
+      "rank": 85,
+      "all_index": 5915,
+      "name": "backbone.swin_t.feature_683",
+      "method": "transformer",
+      "source_index": 683
+    },
+    {
+      "rank": 86,
+      "all_index": 5632,
+      "name": "backbone.swin_t.feature_400",
+      "method": "transformer",
+      "source_index": 400
+    },
+    {
+      "rank": 87,
+      "all_index": 5726,
+      "name": "backbone.swin_t.feature_494",
+      "method": "transformer",
+      "source_index": 494
+    },
+    {
+      "rank": 88,
+      "all_index": 5797,
+      "name": "backbone.swin_t.feature_565",
+      "method": "transformer",
+      "source_index": 565
+    },
+    {
+      "rank": 89,
+      "all_index": 5770,
+      "name": "backbone.swin_t.feature_538",
+      "method": "transformer",
+      "source_index": 538
+    },
+    {
+      "rank": 90,
+      "all_index": 5562,
+      "name": "backbone.swin_t.feature_330",
+      "method": "transformer",
+      "source_index": 330
+    },
+    {
+      "rank": 91,
+      "all_index": 5820,
+      "name": "backbone.swin_t.feature_588",
+      "method": "transformer",
+      "source_index": 588
+    },
+    {
+      "rank": 92,
+      "all_index": 5764,
+      "name": "backbone.swin_t.feature_532",
+      "method": "transformer",
+      "source_index": 532
+    },
+    {
+      "rank": 93,
+      "all_index": 5521,
+      "name": "backbone.swin_t.feature_289",
+      "method": "transformer",
+      "source_index": 289
+    },
+    {
+      "rank": 94,
+      "all_index": 5772,
+      "name": "backbone.swin_t.feature_540",
+      "method": "transformer",
+      "source_index": 540
+    },
+    {
+      "rank": 95,
+      "all_index": 5680,
+      "name": "backbone.swin_t.feature_448",
+      "method": "transformer",
+      "source_index": 448
+    },
+    {
+      "rank": 96,
+      "all_index": 5322,
+      "name": "backbone.swin_t.feature_090",
+      "method": "transformer",
+      "source_index": 90
+    },
+    {
+      "rank": 97,
+      "all_index": 5508,
+      "name": "backbone.swin_t.feature_276",
+      "method": "transformer",
+      "source_index": 276
+    },
+    {
+      "rank": 98,
+      "all_index": 5801,
+      "name": "backbone.swin_t.feature_569",
+      "method": "transformer",
+      "source_index": 569
+    },
+    {
+      "rank": 99,
+      "all_index": 5920,
+      "name": "backbone.swin_t.feature_688",
+      "method": "transformer",
+      "source_index": 688
+    },
+    {
+      "rank": 100,
+      "all_index": 5957,
+      "name": "backbone.swin_t.feature_725",
+      "method": "transformer",
+      "source_index": 725
+    }
+  ]
+}

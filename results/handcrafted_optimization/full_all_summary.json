@@ -1,0 +1,33 @@
+{
+  "selection_split": "VAL only",
+  "test_evaluated": false,
+  "baseline_knn": {
+    "name": "r64_none_none_n0",
+    "size": 64,
+    "filter": "none",
+    "contrast": "none",
+    "normalize": false,
+    "weighting": "original",
+    "k": 3,
+    "distance": "cosine",
+    "feature_count": 2640,
+    "val_accuracy": 0.1331521739130435,
+    "val_macro_f1": 0.1310473347299255,
+    "prediction_seconds": 1.4965804000003118
+  },
+  "best": {
+    "name": "r64_none_none_n0",
+    "size": 64,
+    "filter": "none",
+    "contrast": "none",
+    "normalize": false,
+    "weighting": "colour_texture",
+    "k": 3,
+    "distance": "cosine",
+    "feature_count": 2640,
+    "val_accuracy": 0.1875,
+    "val_macro_f1": 0.18406026938882408,
+    "prediction_seconds": 1.267308200000116
+  },
+  "gain_percentage_points": 5.434782608695651
+}

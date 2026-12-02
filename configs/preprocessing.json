@@ -7,5 +7,6 @@
   {"name": "stretch_128", "size": 128, "filter": "none", "contrast": "stretch", "normalize": false},
   {"name": "normalize_128", "size": 128, "filter": "none", "contrast": "none", "normalize": true},
   {"name": "baseline_96", "size": 96, "filter": "none", "contrast": "none", "normalize": false},
+  {"name": "handcrafted_tuned_96", "size": 96, "filter": "none", "contrast": "none", "normalize": false},
   {"name": "baseline_64", "size": 64, "filter": "none", "contrast": "none", "normalize": false}
 ]

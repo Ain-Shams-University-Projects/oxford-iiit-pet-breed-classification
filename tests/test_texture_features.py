@@ -1,12 +1,12 @@
 import numpy as np
 import pytest
 
-from src.glcm_features import glcm_feature_names, glcm_features
-from src.lbp_features import lbp_feature_names, lbp_features
-from src.texture_dictionary import texture_feature_dictionary
-from src.texture_features import (
-    TEXTURE_DIM, texture_feature_names, texture_features, 
-)
+from src.method1_handcrafted.glcm_features import glcm_feature_names, glcm_features
+from src.method1_handcrafted.lbp_features import lbp_feature_names, lbp_features
+from src.method1_handcrafted.texture_dictionary import texture_feature_dictionary
+from src.method1_handcrafted.texture_features import (
+    TEXTURE_DIM, texture_feature_names, texture_features,
+) 
 
 
 @pytest.mark.parametrize("size", [64, 96, 128])

@@ -1,0 +1,10 @@
+name,size,filter,contrast,normalize,weighting,k,distance,feature_count,val_accuracy,val_macro_f1,prediction_seconds,extraction_seconds,cache_source
+r64_none_none_n0,64,none,none,False,original,1,euclidean,2640,0.12228260869565218,0.11606123209167953,0.603732200000195,,existing baseline cache
+r96_none_none_n0,96,none,none,False,original,1,euclidean,5232,0.09510869565217392,0.09334459541857067,2.2346683000000667,84.35998589999963,new extraction
+r128_none_none_n0,128,none,none,False,original,1,euclidean,8976,0.08695652173913043,0.08716708069101843,2.5082304999996268,92.74197800000002,new extraction
+r64_mean_none_n0,64,mean,none,False,original,1,euclidean,2640,0.10733695652173914,0.10861471786043553,0.7459928999996919,45.72265709999965,new extraction
+r64_gaussian_none_n0,64,gaussian,none,False,original,1,euclidean,2640,0.11413043478260869,0.11625587838438525,0.5431039000000055,47.90367319999996,new extraction
+r64_median_none_n0,64,median,none,False,original,1,euclidean,2640,0.125,0.12878530591671355,2.6209602999997514,51.679836799999975,new extraction
+r64_none_stretch_n0,64,none,stretch,False,original,1,euclidean,2640,0.11820652173913043,0.11253028269857919,0.28551950000019133,52.51996199999985,new extraction
+r64_none_equalize_n0,64,none,equalize,False,original,1,euclidean,2640,0.11413043478260869,0.11014207918668589,0.31412219999992885,47.281024900000375,new extraction
+r64_none_none_n1,64,none,none,True,original,1,euclidean,2640,0.11548913043478261,0.10713412138360427,0.3223078999999416,41.44173809999984,new extraction

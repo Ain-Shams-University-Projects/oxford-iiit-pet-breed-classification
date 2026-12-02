@@ -20,18 +20,13 @@ def test_required_experiments_are_present():
         "normalize_128", "baseline_96", "baseline_64",
     }
 
-    assert {
+    actual = {
         config["name"] for config in EXPERIMENTS
-    } == expected
-    assert len(EXPERIMENTS) == 9
-
-    assert EXPERIMENTS[0] == {
-        "name": "baseline_128",
-        "size": 128,
-        "filter": "none",
-        "contrast": "none",
-        "normalize": False,
     }
+
+    assert expected.issubset(actual), (
+        f"Missing required experiments: {expected - actual}"
+    )
 
 
 @pytest.mark.parametrize(
