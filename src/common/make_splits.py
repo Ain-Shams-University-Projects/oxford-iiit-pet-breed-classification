@@ -61,7 +61,9 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def make_splits(audit_path, output):
+def make_splits(audit_path, output, *, dataset_root=None):
+    from src.common.paths import resolve_dataset_root
+
     audit_path = audit_path.resolve(strict=True)
     output = output.resolve()
 
@@ -72,7 +74,7 @@ def make_splits(audit_path, output):
     if audit.get("passed") is not True or audit.get("errors"):
         raise ValueError("A passing dataset audit is required")
 
-    root = Path(audit["dataset_root"]).resolve(strict=True)
+    root = resolve_dataset_root(Path(__file__).resolve().parents[2], dataset_root)
 
     if output == root or root in output.parents:
         raise ValueError(
@@ -234,10 +236,11 @@ def main():
     parser.add_argument(
         "--output-dir", type=Path, required=True
     )
+    parser.add_argument("--dataset-root", type=Path, help="Override OXFORD_PET_DATA_ROOT")
     args = parser.parse_args()
 
     try:
-        make_splits(args.audit, args.output_dir)
+        make_splits(args.audit, args.output_dir, dataset_root=args.dataset_root)
     except (OSError, ValueError, KeyError) as error:
         parser.error(str(error))
 

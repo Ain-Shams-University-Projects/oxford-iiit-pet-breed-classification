@@ -6,6 +6,8 @@ from time import perf_counter
 
 import numpy as np
 
+from src.common.paths import require_feature_cache
+
 from src.common.metrics import macro_f1_score
 from src.common.nearest_neighbors import (
     apply_standardizer,
@@ -28,10 +30,10 @@ def score(true_labels, predictions):
 
 
 def main():
-    train = np.load(CACHE_DIRECTORY / "train_handcrafted.npy", mmap_mode="r")
-    test = np.load(CACHE_DIRECTORY / "test_handcrafted.npy", mmap_mode="r")
-    train_labels = np.load(CACHE_DIRECTORY / "train_labels.npy")
-    test_labels = np.load(CACHE_DIRECTORY / "test_labels.npy")
+    train = np.load(require_feature_cache(CACHE_DIRECTORY / "train_handcrafted.npy"), mmap_mode="r")
+    test = np.load(require_feature_cache(CACHE_DIRECTORY / "test_handcrafted.npy"), mmap_mode="r")
+    train_labels = np.load(require_feature_cache(CACHE_DIRECTORY / "train_labels.npy"))
+    test_labels = np.load(require_feature_cache(CACHE_DIRECTORY / "test_labels.npy"))
     dictionary = json.loads(
         (CACHE_DIRECTORY / "dictionary.json").read_text(encoding="utf-8")
     )

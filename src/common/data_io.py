@@ -6,6 +6,7 @@ import numpy as np
 from PIL import Image
 
 from src.common.audit_dataset import read_list
+from src.common.paths import require_file, resolve_dataset_root
 
 
 def verify_hash(path, expected):
@@ -16,7 +17,7 @@ def verify_hash(path, expected):
         )
 
 
-def load_split(project_root, split):
+def load_split(project_root, split, *, dataset_root=None):
     """Return metadata records in the frozen split order."""
     if split not in {"train", "val", "test"}:
         raise ValueError(
@@ -32,7 +33,8 @@ def load_split(project_root, split):
         )
     )
 
-    dataset_root = Path(manifest["dataset_root"])
+    # The manifest path is historical provenance and is deliberately ignored.
+    dataset_root = resolve_dataset_root(project_root, dataset_root)
     annotations = dataset_root / "annotations"
 
     verify_hash(
@@ -41,7 +43,9 @@ def load_split(project_root, split):
     )
 
     for name, expected in manifest["annotation_sha256"].items():
-        verify_hash(annotations / name, expected)
+        path = require_file(annotations / name, "dataset annotation",
+                            "Restore the original Oxford-IIIT Pet annotations")
+        verify_hash(path, expected)
 
     for suffix in ("indices.npy", "labels.npy", "ids.json"):
         name = f"{split}_{suffix}"
@@ -130,7 +134,7 @@ def load_split(project_root, split):
 
 def load_rgb(path):
     """Return a fresh uint8 RGB array: (height, width, 3)."""
-    with Image.open(path) as image:
+    with Image.open(require_file(path, "dataset image", "Restore the original images archive")) as image:
         return np.array(
             image.convert("RGB"),
             dtype=np.uint8,
@@ -139,7 +143,7 @@ def load_rgb(path):
 
 def load_trimap(path):
     """Preserve raw annotation IDs, including background-only masks."""
-    with Image.open(path) as mask:
+    with Image.open(require_file(path, "dataset trimap", "Restore the original annotations archive")) as mask:
         values = np.array(mask)
 
     if (

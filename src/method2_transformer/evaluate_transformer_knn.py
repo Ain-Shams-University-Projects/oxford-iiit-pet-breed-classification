@@ -4,6 +4,8 @@ from time import perf_counter
 
 import numpy as np
 
+from src.common.paths import require_feature_cache
+
 from src.common.metrics import (
     macro_f1_score,
 )
@@ -28,22 +30,22 @@ def main():
     print("Loading Transformer features...")
 
     train = np.load(
-        FEATURE_DIRECTORY / "backbone_train.npy",
+        require_feature_cache(FEATURE_DIRECTORY / "backbone_train.npy"),
         allow_pickle=False,
     )
 
     val = np.load(
-        FEATURE_DIRECTORY / "backbone_val.npy",
+        require_feature_cache(FEATURE_DIRECTORY / "backbone_val.npy"),
         allow_pickle=False,
     )
 
     train_labels = np.load(
-        FEATURE_DIRECTORY / "backbone_train_labels.npy",
+        require_feature_cache(FEATURE_DIRECTORY / "backbone_train_labels.npy"),
         allow_pickle=False,
     )
 
     val_labels = np.load(
-        FEATURE_DIRECTORY / "backbone_val_labels.npy",
+        require_feature_cache(FEATURE_DIRECTORY / "backbone_val_labels.npy"),
         allow_pickle=False,
     )
 

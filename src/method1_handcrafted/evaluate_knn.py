@@ -6,6 +6,8 @@ from time import perf_counter
 
 import numpy as np
 
+from src.common.paths import require_feature_cache
+
 from src.common.metrics import macro_f1_score
 from src.common.nearest_neighbors import (
     apply_standardizer,
@@ -21,21 +23,21 @@ DISTANCES = ("euclidean", "cosine")
 
 def main():
     train = np.load(
-        CACHE_DIRECTORY / "train_handcrafted.npy",
+        require_feature_cache(CACHE_DIRECTORY / "train_handcrafted.npy"),
         mmap_mode="r",
         allow_pickle=False,
     )
     val = np.load(
-        CACHE_DIRECTORY / "val_handcrafted.npy",
+        require_feature_cache(CACHE_DIRECTORY / "val_handcrafted.npy"),
         mmap_mode="r",
         allow_pickle=False,
     )
     train_labels = np.load(
-        CACHE_DIRECTORY / "train_labels.npy",
+        require_feature_cache(CACHE_DIRECTORY / "train_labels.npy"),
         allow_pickle=False,
     )
     val_labels = np.load(
-        CACHE_DIRECTORY / "val_labels.npy",
+        require_feature_cache(CACHE_DIRECTORY / "val_labels.npy"),
         allow_pickle=False,
     )
     dictionary = json.loads(

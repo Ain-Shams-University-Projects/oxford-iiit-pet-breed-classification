@@ -4,6 +4,8 @@ from time import perf_counter
 
 import numpy as np
 
+from src.common.paths import require_feature_cache
+
 from src.common.metrics import (
     macro_f1_score,
 )
@@ -30,24 +32,24 @@ def main():
     print("Loading final 64x64 features...")
 
     train = np.load(
-        CACHE_DIRECTORY / "train_handcrafted.npy",
+        require_feature_cache(CACHE_DIRECTORY / "train_handcrafted.npy"),
         mmap_mode="r",
         allow_pickle=False,
     )
 
     val = np.load(
-        CACHE_DIRECTORY / "val_handcrafted.npy",
+        require_feature_cache(CACHE_DIRECTORY / "val_handcrafted.npy"),
         mmap_mode="r",
         allow_pickle=False,
     )
 
     train_labels = np.load(
-        CACHE_DIRECTORY / "train_labels.npy",
+        require_feature_cache(CACHE_DIRECTORY / "train_labels.npy"),
         allow_pickle=False,
     )
 
     val_labels = np.load(
-        CACHE_DIRECTORY / "val_labels.npy",
+        require_feature_cache(CACHE_DIRECTORY / "val_labels.npy"),
         allow_pickle=False,
     )
 

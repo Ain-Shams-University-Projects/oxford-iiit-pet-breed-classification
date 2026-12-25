@@ -12,6 +12,7 @@ import sys
 import time
 import numpy as np
 from src.common.data_io import load_split, load_rgb
+from src.common.paths import resolve_dataset_root
 from src.preprocessing.pipeline import load_experiments, preprocess_image
 from src.method1_handcrafted.colour_features import colour_features
 from src.method1_handcrafted.lbp_features import lbp_features
@@ -52,8 +53,7 @@ def prepare(root, output, config_name):
     ids = [row['image_id'] for rows in records.values() for row in rows]
     if len(ids) != len(set(ids)) or any(not rows for rows in records.values()):
         raise ValueError('Empty split or duplicate/overlapping image IDs')
-    frozen = json.loads((root / 'splits/split_manifest.json').read_text(encoding='utf-8'))
-    dataset = Path(frozen['dataset_root']).resolve()
+    dataset = resolve_dataset_root(root)
     if output == dataset or output.is_relative_to(dataset):
         raise ValueError('Output must be outside the dataset')
     if output.exists():

@@ -4,7 +4,9 @@ from time import perf_counter
 
 import numpy as np
 
-from src.evaluate_transformer_1nn import (
+from src.common.paths import require_feature_cache
+
+from src.method2_transformer.evaluate_transformer_1nn import (
     macro_f1_score,
 )
 from src.nearest_neighbors import predict_knn
@@ -44,28 +46,28 @@ def main():
     )
 
     train = np.load(
-        FEATURE_DIRECTORY
-        / f"train_bovw_{vocabulary_size}.npy",
+        require_feature_cache(FEATURE_DIRECTORY
+        / f"train_bovw_{vocabulary_size}.npy"),
         mmap_mode="r",
         allow_pickle=False,
     )
 
     val = np.load(
-        FEATURE_DIRECTORY
-        / f"val_bovw_{vocabulary_size}.npy",
+        require_feature_cache(FEATURE_DIRECTORY
+        / f"val_bovw_{vocabulary_size}.npy"),
         mmap_mode="r",
         allow_pickle=False,
     )
 
     train_labels = np.load(
-        FEATURE_DIRECTORY
-        / "train_bovw_labels.npy",
+        require_feature_cache(FEATURE_DIRECTORY
+        / "train_bovw_labels.npy"),
         allow_pickle=False,
     )
 
     val_labels = np.load(
-        FEATURE_DIRECTORY
-        / "val_bovw_labels.npy",
+        require_feature_cache(FEATURE_DIRECTORY
+        / "val_bovw_labels.npy"),
         allow_pickle=False,
     )
 
