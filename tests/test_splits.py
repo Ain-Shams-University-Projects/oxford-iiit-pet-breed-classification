@@ -7,6 +7,7 @@ import pytest
 
 from src.common.audit_dataset import read_list
 from src.common.make_splits import split_trainval
+from src.common.paths import resolve_dataset_root
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -58,9 +59,7 @@ def test_saved_files_match_official_metadata():
             encoding="utf-8"
         )
     )
-    annotations = (
-        Path(manifest["dataset_root"]) / "annotations"
-    )
+    annotations = resolve_dataset_root(PROJECT_ROOT) / "annotations"
 
     assert manifest["seed"] == 480
     assert manifest["val_fraction_of_trainval"] == 0.20

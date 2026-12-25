@@ -9,9 +9,10 @@ from src.method1_handcrafted.validate_handcrafted_cache import validate_cache
 
 
 @pytest.fixture
-def tiny_project(tmp_path):
+def tiny_project(tmp_path, monkeypatch):
+    monkeypatch.delenv("OXFORD_PET_DATA_ROOT", raising=False)
     root = tmp_path / 'project'
-    for folder in ('src','configs','splits','results','dataset/images','dataset/annotations'):
+    for folder in ('src','configs','splits','results','data/images','data/annotations'):
         (root / folder).mkdir(parents=True)
     # Match the imported code bytes in the fixture provenance chain.
     source_root = Path(__file__).resolve().parents[1] / 'src'
@@ -23,17 +24,17 @@ def tiny_project(tmp_path):
     config = dict(name='baseline_64', size=64, filter='none', contrast='none', normalize=False)
     write_json(root / 'configs/preprocessing.json', [config])
     write_json(root / 'results/data_audit.json', {'fixture': True})
-    annotations = root / 'dataset/annotations'
+    annotations = root / 'data/annotations'
     ids = ['Abyssinian_1','Abyssinian_2','Abyssinian_3']
     lines = [f'{name} 1 1 1\n' for name in ids]
     (annotations / 'trainval.txt').write_text(''.join(lines[:2]), encoding='utf-8')
     (annotations / 'test.txt').write_text(lines[2], encoding='utf-8')
     (annotations / 'list.txt').write_text(''.join(lines), encoding='utf-8')
-    manifest = {'dataset_root': str(root / 'dataset'), 'audit_sha256': sha256(root / 'results/data_audit.json'),
+    manifest = {'dataset_root': 'historical-only', 'audit_sha256': sha256(root / 'results/data_audit.json'),
                 'annotation_sha256': {p.name: sha256(p) for p in annotations.iterdir()}, 'artifact_sha256': {}, 'splits': {}}
     for i, split in enumerate(('train','val','test')):
         image = np.random.default_rng(i).integers(0,256,(29,35,3),dtype=np.uint8)
-        Image.fromarray(image).save(root / 'dataset/images' / f'{ids[i]}.jpg')
+        Image.fromarray(image).save(root / 'data/images' / f'{ids[i]}.jpg')
         write_json(root / 'splits' / f'{split}_ids.json', [ids[i]])
         for suffix, value in [('labels',0), ('indices', 1 if split == 'val' else 0)]:
             np.save(root / 'splits' / f'{split}_{suffix}.npy', np.array([value], dtype=np.int64), allow_pickle=False)
@@ -68,7 +69,7 @@ def test_corruption_is_detected(tiny_project, changed):
         values[0,0] += 1
         np.save(output/'train_handcrafted.npy', values)
     elif changed == 'image':
-        with (root/'dataset/images/Abyssinian_1.jpg').open('ab') as stream:
+        with (root/'data/images/Abyssinian_1.jpg').open('ab') as stream:
             stream.write(b'changed')
     elif changed == 'source':
         with (root/'src/method1_handcrafted/hog_features.py').open('a') as stream:
@@ -83,7 +84,7 @@ def test_corruption_is_detected(tiny_project, changed):
 
 def test_missing_image_rejected_before_output(tiny_project):
     root, output = tiny_project
-    (root/'dataset/images/Abyssinian_3.jpg').unlink()
+    (root/'data/images/Abyssinian_3.jpg').unlink()
     with pytest.raises(FileNotFoundError):
         extract_cache(root, output, 'baseline_64')
     assert not output.exists()
